@@ -3,11 +3,14 @@ type: session
 tags: [session, cos-tools, cos-init]
 created: 2026-06-12
 created-at: 2026-06-12T21:45:00
-status: active
+status: complete
 repo: cos-tools
 branch: 2026-06-12-cos-init-agent-wiring
-conversation-id: (pending — check ~/.claude/projects/-mnt-d-cos-cos-tools/)
+conversation-id: (not captured — no JSONL written for dangerously-skip-permissions session)
 started-at: 2026-06-12T21:54:49
+ended-at: 2026-06-12T22:00:00
+pr: https://github.com/johnbie/cos-tools/pull/10
+commit: 509bef5
 ---
 
 # 2026-06-12 cos-init agent wiring fix

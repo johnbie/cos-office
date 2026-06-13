@@ -1,0 +1,12 @@
+# Line-ending normalization — keep .md files consistent across machines,
+# so anchored sed/grep/perl patterns in CLAUDE.md and elsewhere don't trip
+# on CRLF where LF is expected.
+* text=auto
+*.md text
+
+# Binary file types — never normalize line endings on these.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary

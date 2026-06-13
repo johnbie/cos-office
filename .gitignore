@@ -1,0 +1,23 @@
+# https://publish.obsidian.md/git-doc/Tips-and-Tricks
+
+# Obsidian per-user workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+
+# Obsidian per-plugin local state
+.obsidian/plugins/*/data.json
+
+# OS cruft
+.trash/
+.DS_Store
+Thumbs.db
+
+# Obsidian default name for new notes — rename before commit
+Untitled*.md
+
+# Per-machine Claude Code config
+.claude/
+
+# Per-author working notes inside repo folders
+Repos/*/Drafts/

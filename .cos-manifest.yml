@@ -1,0 +1,21 @@
+cos-tools:
+  created-by: cos-init
+  created: 2026-06-12
+  baseline-commit: unknown
+  last-upgraded: null
+roles:
+  plan-sequencer: planner
+  code-executor: coder
+  vault-writer: writer
+folders:
+  agents: Agents
+  sessions: Sessions
+  repos: Repos
+  dailies: Calendar/Dailies
+  projects: Projects
+  areas: Areas
+  handoffs: Handoffs
+  post-mortems: Post-Mortems
+  handbooks: Handbooks
+  templates: Templates
+declined: []

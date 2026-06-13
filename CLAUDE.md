@@ -32,7 +32,7 @@ Pre-staged at scaffold time. Contents appear lazily as work accumulates.
 | `Repos/cos-tools/` | Per-repo notes for the `cos-tools` sibling |
 | `Sessions/` | Records of running tmux Claude sub-sessions |
 | `Sessions/Archive/` | Completed session records, moved here when a sub-session ends |
-| `Agents/` | Sub-session role files: `planner`, `coder`, `writer` |
+| `Agents/` | Claude Code subagent definitions: `planner`, `coder`, `writer` (symlinked into `.claude/agents/` by `bootstrap.sh`) |
 | `Templates/` | Obsidian note templates used by the Templates plugin |
 
 Folders that are **pre-staged but populated lazily** — the parent exists from day one so the taxonomy is visible, but per-item contents only appear when their use case arises:
@@ -46,6 +46,12 @@ Folders that are **pre-staged but populated lazily** — the parent exists from 
 | `Handbooks/` | A durable operational doc is ready — dev flow, runbooks, deploy procedures. |
 
 `Repos/cos-tools/` may gain `Wiki/` and `Tutorial/` subfolders lazily when docs are first imported from the source repo. A gitignored `Drafts/` subfolder is available for in-flight working notes inside any `Repos/<Repo>/` folder.
+
+## Agents and bootstrap
+
+The three role files in `Agents/` are **native Claude Code subagents** — invokable via the Agent/Task tool. Claude Code only auto-discovers subagents from `.claude/agents/`, so the canonical copies live in `Agents/` (for Obsidian visibility) and `bootstrap.sh` symlinks them into `.claude/agents/`. `.claude/` is gitignored, so those symlinks are per-machine; run `./bootstrap.sh` after cloning or after pulling agent changes, then restart any open session. `bootstrap.sh` also installs the `coder` subagent into each sibling code repo's `.claude/agents/`, so it is discoverable from a session launched inside that repo (the `coder` runs bound to one host repo for its lifetime).
+
+`planner` and `writer` operate against the vault; `coder` operates inside a sibling repo. When `coder` needs its own long-running process in a sibling repo (e.g. a multi-task sub-plan), launch it as a tmux sub-session per § Launching a sub-session via tmux — but it is the same subagent definition either way, not a hand-pasted prompt.
 
 ## Calendar cadence
 

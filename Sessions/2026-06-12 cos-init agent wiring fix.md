@@ -3,12 +3,11 @@ type: session
 tags: [session, cos-tools, cos-init]
 created: 2026-06-12
 created-at: 2026-06-12T21:45:00
-status: complete
+status: active
 repo: cos-tools
 branch: 2026-06-12-cos-init-agent-wiring
 conversation-id: (not captured — no JSONL written for dangerously-skip-permissions session)
 started-at: 2026-06-12T21:54:49
-ended-at: 2026-06-12T22:00:00
 pr: https://github.com/johnbie/cos-tools/pull/10
 commit: 509bef5
 ---
@@ -19,10 +18,22 @@ Fix the cos-init skill to correctly wire agent files as native Claude Code subag
 
 ## What this session does
 
-- Adds `bootstrap.sh` to `skills/cos-init/templates/` so new vaults get it on scaffold
-- Updates the Scaffold section of `SKILL.md` to include the `.claude/agents/` wiring step
-- Fixes `authored-prompts/agents.md` to use correct subagent framing (not "not invoked as in-process Agent calls")
-- Runs `bootstrap.sh` as part of the scaffold, or documents that the user must run it before the first session
+Propagates the agent-wiring correctness fix across all four skills, on one branch / one PR (#10).
+
+**cos-init** (commit 509bef5, done):
+- Adds `bootstrap.sh` to `skills/cos-init/templates/` (uses `__SIBLINGS__` / `__CODE_EXECUTOR__` placeholders filled at scaffold)
+- Updates `SKILL.md` Scaffold to wire `.claude/agents/`
+- Fixes `authored-prompts/agents.md` subagent framing
+
+**cos-onboard** (in progress):
+- Fix wrong "tmux bootstrap prompts / not in-process" framing in `authored-prompts/agents.md`
+- Add bootstrap.sh authoring + `.claude/agents/` wiring to apply phase, gated behind plan-phase approval (interpretive: detect → propose → confirm)
+
+**cos-add-repo** (in progress):
+- Finalize step: append new sibling to bootstrap.sh list + re-run, gated on `kind: code`; handle missing-bootstrap.sh gracefully
+
+**cos-upgrade** (in progress):
+- Add bootstrap.sh + agent-wiring to Phase 2 diff and Phase 4 apply so precursor vaults get offered the fix; no manifest schema change
 
 ## Branch
 

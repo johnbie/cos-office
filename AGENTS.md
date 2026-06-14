@@ -6,6 +6,10 @@ Guidance for CLI coding agents working in this vault. `cos-office` is the Chief-
 
 Agent equipment this vault's work assumes. Checked by `agent-doctor`. (Distinct from `CLAUDE.md` § Dependencies, which `cos-doctor` checks — CLI tools + MCP servers for the orchestration environment.)
 
+Default agents: claude
+
+This vault is orchestrated only by Claude Code, so every requirement below is Claude-only — `agent-doctor` won't flag them as missing for Cursor/Codex.
+
 ### Skills
 - `cos-add-repo` — register a new sibling repo into the vault (source: github.com/johnbie/cos-tools)
 - `cos-onboard` — onboard the CoS pattern into an existing knowledge base (source: github.com/johnbie/cos-tools)

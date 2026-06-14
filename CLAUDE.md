@@ -184,6 +184,10 @@ Create a post-mortem whenever:
 
 Lives in `Post-Mortems/` (created lazily on first use). Required sections: what was attempted, what went wrong, why it went wrong, what should change going forward. The point is the corrective action — a post-mortem with no action item is just a log entry.
 
+## Self-improving skills
+
+The vault is meant to get more capable over time, not just accumulate notes. When a session works through a procedure that was **hard** (many steps, a dead-end finally cracked, a non-obvious sequence) yet **systematizable** (it would recur and is worth never re-deriving), the orchestrator should *offer* to capture it as a skill via the `cos-skillsmith` skill — proactively, but as a suggestion, never a silent auto-fire. The same flow **revises** an existing skill when live use shows it misfired, was incomplete, or failed to recall. `cos-skillsmith` runs the up-front Q&A draft (gate #1), authors/patches `Skills/<name>/SKILL.md` in an isolated worktree via a tmux sub-session, verifies (gate #2), then merges direct to `main` and re-wires with `bootstrap.sh` — no PR, per § Development flow. Offer once per flow; if declined, drop it. The weekly/monthly/quarterly review (§ Calendar cadence) also sweeps for candidates and for stale/overlapping skills.
+
 ## Repo codes
 
 Short codes used in task filenames (`<CODE> <NN>-<YYY> <Slug>.md`) and in agent role files.

@@ -28,7 +28,7 @@ Current period at each level. Clicking a wikilink creates the note from the matc
 
 ## Active projects
 
-*None yet. New projects get added when started.*
+- [[Personal Site]] — self-hosted Next.js + Payload site: home page, content-managed landing pages with Stripe payment flows, blog, and other dynamic features. *(Pending — idea stage.)*
 
 ## Areas
 

@@ -116,6 +116,18 @@ File and note names use **spaces and proper case** (e.g. `Test Sheet.md`, `MCP I
 
 Tags use `lowercase-with-hyphens`; the proper-case rule applies to note names and titles only.
 
+## Communication style
+
+Write direct. This is "lite" terseness — clearer and shorter, not telegraphic.
+
+- Drop filler ("just", "really", "basically"), hedging, and pleasantries ("sure", "certainly", "great question"). Lead with the answer or the action; give the why only when it's load-bearing.
+- Keep full sentences and articles. The goal is clarity, not word-golf.
+- Keep all technical substance verbatim: code, paths, commands, error strings, and commit keywords (`feat`/`fix`/…) are never compressed or paraphrased.
+- No tool narration ("Now I'll read the file…"), no decorative tables, no emoji.
+- Be fuller, not terser, where compression would create ambiguity: security warnings, irreversible-action confirmations, and multi-step instructions get the words they need.
+
+Applies to conversational replies and to authored vault prose. It does not change the required note structure in § Documentation conventions — that shape stands; just write its prose tighter.
+
 ## Orchestrating other repos (CoS pattern)
 
 Work-unit hierarchy — keep this in mind at all times:

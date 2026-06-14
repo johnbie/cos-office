@@ -3,11 +3,12 @@ type: session
 tags: [session]
 created: 2026-06-14
 created-at: 2026-06-14T02:15:00
-status: draft
+status: done
 host-repo: cos-office
 tmux-session: cos-skillsmith-ship-to-toolkit
 claude-conversation-id: (JSONL not located on this setup; tracked via tmux + branch)
 started: 2026-06-14T02:18:00
+ended: 2026-06-14T02:30:00
 ---
 
 # 2026-06-14 skillsmith cos-ship-to-toolkit
@@ -28,4 +29,8 @@ Built from `Skills/cos-skillsmith/authored-prompts/skill-author.md`, filled for 
 
 ## Termination
 
-Filled when the session ends: outcome, skill path, restart-needed note.
+**DONE** — `Skills/cos-ship-to-toolkit/SKILL.md` authored on branch `2026-06-14-skillsmith-ship-to-toolkit` (commit `6c7fe16`), verified (gate #2 — faithful procedure capture incl. the HISTORY attribution-vs-apply nuance, de-hardcoding, three-skill coupling, stacked-PR trap), merged `--no-ff` to vault `main` (`cc783c3`), re-wired via `bootstrap.sh`, pushed. Worktree + branch removed.
+
+**Incident (no data loss):** the tmux server dropped (WSL hiccup) after the sub-session committed but before the orchestrator could read its final message. Recovered from live git evidence — the commit was intact on the branch. No re-run needed; verification was done against the committed file, not the lost session output.
+
+**Restart needed** to load `cos-ship-to-toolkit` in this session. **Next:** ship it into `cos-tools` as a default (the recursion — first real use of the skill).

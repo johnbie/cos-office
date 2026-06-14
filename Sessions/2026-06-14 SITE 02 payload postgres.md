@@ -40,6 +40,10 @@ Implement sub-plan `02 Payload and Postgres` as one PR against `johnbie/jangwonl
 - **SSH agent** — host shell's populated agent socket passed into the tmux session at launch (passphrase key, one interactive load per boot; see daily 2026-06-14 SSH note). Verify pushes work before the coder reaches PR-open.
 - **One PR.** All five tasks share `2026-06-14-payload-postgres`. `gh pr create --body-file` is the only remote-affecting unilateral step; **do not merge** (user is the decider). Private repo.
 
+## Blockers hit
+
+- **No local Postgres at launch** — Docker Desktop's WSL integration was off and no system Postgres installed; the coder started probing `apt install postgresql` (needs sudo it can't provide) and deviates from the sub-plan's docker-compose approach. Orchestrator halted that path, surfaced to the user. **User enabled Docker Desktop WSL integration** (and affirmed local dev stays local via docker-compose, not a hosted DB). Docker verified reachable from WSL (server 29.1.3, compose v2.40.3). Coder redirected: write no-DB code (02-001 + compose file) first, then run the full live-DB flow once Docker confirmed — green-light queued.
+
 ## Outcome
 
 _(pending)_

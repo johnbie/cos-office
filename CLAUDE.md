@@ -37,6 +37,7 @@ Pre-staged at scaffold time. Contents appear lazily as work accumulates.
 | `Skills/` | Claude Code skills the vault uses; `Skills/<name>/` wired into `.claude/skills/` by `bootstrap.sh`. A skill whose `SKILL.md` carries `cos-install: sibling` is also installed into registered sibling repos. Starts with just `README.md` |
 | `Hooks/` | Shell hooks. `rewire-claude-dir.sh` (a `PostToolUse` hook `bootstrap.sh` registers in `.claude/settings.json`) re-runs the wiring when an `Agents/`/`Skills/` file changes |
 | `Templates/` | Obsidian note templates used by the Templates plugin |
+| `Attachments/` | Pasted images and binary attachments (Obsidian's attachment folder, per `.obsidian/app.json`) |
 
 Folders that are **pre-staged but populated lazily** — the parent exists from day one so the taxonomy is visible, but per-item contents only appear when their use case arises:
 

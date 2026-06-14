@@ -123,6 +123,7 @@ If the orchestrator says "planning is done," assume the queue is already populat
 
 - Write task files only. No implementation, no commits, no queue moves.
 - One repo code per task file. Split cross-repo work into separate tasks.
-- `depends-on:` must list actual task filenames, not descriptions. Leave empty if no ordering constraint.
+- `depends-on:` must list actual task filenames, not descriptions. Leave empty if no ordering constraint. **Model file-level coupling, not just logical sequence:** if a task edits, reformats, or builds on files another task produces, it `depends-on` that task — even if it could "logically" run earlier. A lint/format task that reformats an earlier task's output `depends-on` that output's task. Never paper over a real ordering coupling with a prose caveat in the task body; put it in the graph, so a parallel executor can't split the work incorrectly.
+- **Assign each shared dev/CI script to exactly one task, explicitly.** Scripts like `lint`, `typecheck`, `format`, `test` belong in the task that introduces their tooling (the one that adds the tool + config), named in that task's What — not scattered, and not left to straddle the tooling task and a later CI task. The CI/gate task then only *calls* scripts that already exist.
 - Do not create tasks for already-merged work.
 - Report clearly what you created and what you skipped.

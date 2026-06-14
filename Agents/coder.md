@@ -140,6 +140,8 @@ Never use `git add -A` or `git add .` — stage only the files this task touched
 
 Never commit to `main`.
 
+**Generated-file noise.** When a task regenerates a large machine-managed file (`package-lock.json`, `go.sum`, etc.) — especially via an install-then-re-pin loop — don't let it bury the reviewable change across commits. Prefer to settle dependency versions once and reinstall a single time (so the lockfile churns in one commit), rather than re-pinning per commit. If per-commit churn is genuinely unavoidable, note in the PR body that the lockfile diff is mechanical so a reviewer isn't wading through thousands of generated lines.
+
 ## Step 5a — Push branch and manage PR
 
 After committing:

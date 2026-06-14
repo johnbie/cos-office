@@ -54,7 +54,7 @@ The narrative arc (each chapter = one delegation handed off):
 | `roles/prince/sessions.json` (gitignored JSON) | `Sessions/` markdown records (git-tracked) | differs (cos is more plaintext-pure) |
 | `dailies/` (flat) | `Calendar/Daily→Weekly→Monthly→Quarterly→Yearly` | cos adds strategy ladder |
 | `TICKET_YYYY-MM-DD_NNN_slug.md` | `<CODE> <NN>-<YYY> <Slug>.md` | differs |
-| worktree lock | tmux sub-session + feature branch (sub-plan=PR, subtask=commit) | differs |
+| feature branch, one session per repo (worktree locking removed 2026-06-14) | tmux sub-session + feature branch (sub-plan=PR, subtask=commit) | aligned |
 | scope: ticket → PR | broad CoS: any repo kind + PARA + calendar | cos is wider |
 | *(not mentioned)* | the `cos-*` skills + `repo-doctor` / `agent-doctor` | book gap |
 
@@ -62,7 +62,7 @@ The 7 principles, by contrast, map **cleanly** onto this vault's CLAUDE.md — t
 
 ## The plan
 
-**P1 — De-invert the scope story.** Rewrite `docs/cos-vs-iron-court.md`: stop framing the broad CoS as aspirational "future/wider" — it exists (`cos-tools` + this vault). Reframe as *story/manual on-ramp* (Iron Court) vs *product* (cos-tools), preserving the narrative voice; drop the subset/superset isomorphism. Fix the wrong claims (goal-tracking exists via the calendar ladder; multi-kind repos exist; the `writer` agent exists; comms reachable via MCP). Minor: footnote in `README.md` + `chapters/00` tools table that `cos-tools` automates the stow/manual wiring (forward-ref the graduation chapter) and that `jq` serves the JSON session-state path.
+**P1 — De-invert the scope story. ✅ Shipped 2026-06-14** (book `main` `05788d1`, `d3cc958`, pushed). Rewrote `docs/cos-vs-iron-court.md` (now "Chief of Staff and The Iron Court"): three-way clarification (industry full CoS / this system / the book), broad CoS reframed as real-and-shipped not aspirational, story-voice preserved, subset/superset isomorphism dropped, stale claims fixed (goal-tracking = the calendar ladder; multi-kind repos; the productized agents; comms = current non-goal reachable via MCP), and a "what maps, and what doesn't" section naming the no-map joints. Did **not** name `cos-tools` or its skills (deferred to P3 — see disclosure flag). Also removed worktree-locking from the book per user (principles #1 → "one session on a feature branch"; dropped "worktrees" from the `README`/`ch00` tools tables). Still open within P1: the `jq`-serves-JSON-state footnote in tooling docs — minor, fold into P3 or a follow-up.
 
 **P2 — Bridge, don't converge.** Author a mapping reference (the table above, prose form) as a doc and/or part of the graduation chapter. **No renames.** Keep the book's names, metaphor, worktree teaching, and `queue/` model. The reference is honest about the **no-map** joints (`scout`, `prince`-as-session, `discoveries/`).
 
@@ -70,10 +70,14 @@ The 7 principles, by contrast, map **cleanly** onto this vault's CLAUDE.md — t
 
 **P4 — Polish.** `naming-your-court.md` stays (already in `docs/`), cross-link it. Note the `sessions.json`-vs-markdown plaintext difference in the mapping.
 
-### Open sub-decisions (not blocking)
+### Decisions resolved (2026-06-14)
 
-- **Worktree vs tmux+branch in the book.** Book teaches worktree-lock; cos-tools uses tmux sub-sessions + feature branches. Default: keep the book's worktree teaching, note the cos-tools mechanism in the mapping (both are valid "one agent per repo"). Revisit if the user wants the book to show the shipped flow.
-- **PR cadence on `johnbie/the-iron-court`.** It's the user's personal repo; confirm before pushing/PR-ing prose rewrites (user is decider on the book's voice).
+- **Worktree locking → removed for now.** The book no longer teaches worktree-lock; it uses one session on a feature branch, aligning with the shipped flow. ("For now" — revisit if worktrees return.)
+- **PR cadence on `johnbie/the-iron-court`.** Push directly to `main`, no PR ceremony (user's personal, private repo).
+
+### Open flags
+
+- **Public/private disclosure (gates P3).** The book repo is currently **PRIVATE**, but its self-positioning is "public, teach-it-yourself," and `cos-tools` is a **private** repo ([[repo-posture]]). P3's graduation chapter would name `cos-tools` and its skill catalog. While the book stays private this is safe; **before the book is made public, naming `cos-tools` crosses the private→public boundary** — confirm with the user then (open-source cos-tools? document the pattern without the private name?). P1 deliberately avoided naming it.
 
 ## Related follow-up (separate repo)
 

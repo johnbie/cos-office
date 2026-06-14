@@ -39,3 +39,16 @@ Note: `.env` / `.env.local` stay gitignored (CNA's `.env*` rule); only `.env.exa
 - [[02 Payload and Postgres]]
 - [[03 Deploy Pipeline]]
 - Payload Postgres adapter — https://payloadcms.com/docs/database/postgres
+
+## Findings
+
+- Pinned the image to `postgres:16.10-alpine` (exact tag, not `16`/`latest`) to honor the repo's no-float discipline; `docker compose config` validates and the image pulled cleanly (PostgreSQL 16.10).
+- Credentials/db wired to match `.env.example` exactly: `POSTGRES_USER=user`, `POSTGRES_PASSWORD=password`, `POSTGRES_DB=jangwonlee`, port `5432` → `DATABASE_URL=postgres://user:password@localhost:5432/jangwonlee`. Named volume `jangwonlee-pgdata` persists data across restarts. Added a `pg_isready` healthcheck so dependents can wait for readiness.
+- Single documented bring-up path = `npm run db:up` / `npm run db:down` (wrapping `docker compose up -d` / `down`), referenced from a new README "Local database" section. Did not also scatter the raw docker command elsewhere.
+- Verified host→mapped-port connectivity with the same `pg` driver the Postgres adapter uses: `select version()` over `postgres://user:password@localhost:5432/jangwonlee` returned `PostgreSQL 16.10`. No migrations run in this commit (that's 02-003).
+- Local `.env` was created (gitignored — `git check-ignore .env` confirms) by copying `.env.example` and filling a real `PAYLOAD_SECRET` via `crypto.randomBytes(32)`. Not committed.
+
+## Learnings
+
+- Docker Desktop's WSL2 integration must be enabled for `docker`/`docker compose` to resolve in this distro — initially `docker` was a stub that errored ("not found in this WSL 2 distro"). Once the user enabled integration, `docker compose version` → v2.40.3 and bring-up worked. Worth a `cos-doctor`/`repo-doctor` note for future DB-dependent phases.
+- The container reports `healthy` via the compose healthcheck within ~10s; wait on `docker inspect -f '{{.State.Health.Status}}'` rather than a fixed sleep before running migrations (relevant for 02-003).

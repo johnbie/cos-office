@@ -3,7 +3,7 @@ type: session
 tags: [session, ship-to-toolkit]
 created: 2026-06-14
 created-at: 2026-06-14T15:05:00-07:00
-status: running
+status: done
 host-repo: cos-tools
 tmux-session: cos-tools
 claude-conversation-id: (none — --dangerously-skip-permissions writes no JSONL)
@@ -40,3 +40,5 @@ See `/tmp/cos-ship-daily-writer.txt` — instructs the coder through cos-init (t
 ## Outcome
 
 **PR #22 open** — `https://github.com/johnbie/cos-tools/pull/22` (branch `2026-06-14-ship-cos-daily-writer`, 9 files +270/−21): cos-init (HISTORY + SKILL + authored-prompts/claude-md + templates/Hooks/daily-autowrite.sh + templates/Skills/cos-daily-writer/ + templates/Skills/README + templates/bootstrap.sh), cos-onboard/SKILL.md, cos-upgrade/SKILL.md. Posture expansion flagged in HISTORY. Awaiting a read-only review (session `cos-tools-review`), then user merge.
+
+**Reviewed + fixed + MERGED.** Review (see [[2026-06-14 ship cos-daily-writer review]]) graded it a clean ship (mechanical core verified by execution), with S1 (must-fix) + S2 (should-fix). Both applied on-branch by the coder — `c84b8ef` (S2: both-absent rule unambiguous) + `24499e2` (S1: carve daily-autowrite out of attribute.md deferred-hooks). N1/N2 left as optional. **PR #22 squash-merged (`02fcc0d`, user-authorized, 2026-06-14 22:33 UTC)** — `cos-daily-writer` + the autowrite hook are now in the cos-tools baseline. Local main synced; both tmux sessions (`cos-tools`, `cos-tools-review`) killed. Manifest left at `838b2b4` (vault carries the content identically; next `cos-upgrade` restamps). Downstream follow-on (per user, separate): apply to `LifeguardingAcademySecondBrain` via the now-generalized path.

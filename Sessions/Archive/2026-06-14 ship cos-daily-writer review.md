@@ -3,7 +3,7 @@ type: session
 tags: [session, review]
 created: 2026-06-14
 created-at: 2026-06-14T15:35:00-07:00
-status: running
+status: done
 host-repo: cos-tools
 repo-code: TOOLS
 tmux-session: cos-tools-review
@@ -29,4 +29,4 @@ Findings (PR #22):
 - **N2 (notable)** — autowrite prompt's unconditional `git push` errors on remote-less fresh cos-init vaults (harmless: detached, commit lands locally, error → log). Optional: guard push on upstream configured.
 - **N1 (minor)** — cos-onboard `claude-md.md` § Calendar cadence omits the autowrite (relies on SKILL.md inline note). Optional.
 
-**Decision (to action when user returns):** apply S1 (+S2) on the PR branch before merge; N1/N2 optional. User stopped the listening loop 2026-06-14 ~15:00 PDT; will prompt manually. tmux sessions `cos-tools` (coder, idle) + `cos-tools-review` (idle) left alive for the follow-up. PR #22 open, unmerged.
+**Actioned.** S1 + S2 applied on-branch by the coder (`24499e2`, `c84b8ef`); N1/N2 left optional. PR #22 squash-merged (`02fcc0d`, 22:33 UTC). Both tmux sessions killed. See [[2026-06-14 ship cos-daily-writer to toolkit]].

@@ -36,7 +36,16 @@ Make Obsidian appearance a first-class, user-selectable concern in the cos-tools
 
 ## Coordination back to CoS
 
-(PR link + outcomes recorded here as the sub-session reports.)
+This session runs two sequential sub-plans (two PRs).
+
+**Sub-plan 1 — theme selection (PR #16):** https://github.com/johnbie/cos-tools/pull/16 — "feat: make Obsidian theme a user-selectable concern (scaffold/onboard)". Branch `2026-06-14-theme-selection`. 7 files, +27/-6: cos-init SKILL.md (6th question + scaffold write), `templates/.obsidian/appearance.json` (dark default), README/HISTORY, cos-onboard SKILL.md + plan.md (explicit theme-preservation), cos-upgrade SKILL.md (doc clause). Not merged. Two decisions surfaced for the user: (1) dark shipped in the template vs theme-neutral-always-write; (2) cos-upgrade got a doc clause (optional offer when unset) not new behavior.
+
+**Sub-plan 2 — Dailies→Daily rename (PR #17, stacked on #16):** branch `2026-06-14-daily-rename`, base = `2026-06-14-theme-selection` (stacked to avoid SKILL.md/HISTORY.md conflicts; GitHub auto-retargets to main when #16 merges). Renames the prescribed cos-init layout path `Calendar/Dailies/` → `Calendar/Daily/` across cos-init/cos-onboard/cos-upgrade, keeps manifest key `dailies` (value only), and adds **per-move-confirmed cos-upgrade migration** for existing vaults (git mv folder + update daily-notes.json + manifest). PR link recorded on completion.
+
+## Vault-side companion changes (committed directly to `main`)
+
+- Office vault flipped to dark: `.obsidian/appearance.json` `{}` → `{"theme": "obsidian"}` (commit `182410e`).
+- Office vault `Calendar/Dailies/` → `Calendar/Daily/`: folder rename + daily-notes.json + manifest + CLAUDE.md + cos-office.md (commit `b90fed8`). Mirrors PR #17's toolkit change, applied locally now.
 
 ## Termination
 

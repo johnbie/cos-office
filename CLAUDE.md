@@ -133,11 +133,9 @@ Once a sub-session is running, all communication goes through `tmux send-keys` o
 Full protocol (see also [[Sub-session Launch]] in Handbooks/ when it exists):
 
 1. Write the session record first: `Sessions/<YYYY-MM-DD short-description>.md`. Do not start the sub-session until the record exists — the record is how you track and re-adopt it.
-2. Pre-flight the target repo:
+2. Pre-flight the target repo. **Use the `cd … && git` form, not `git -C <path>`** — `git -C` fails in this WSL setup; chain in one call since `bash` cwd does not persist between Bash tool calls:
    ```sh
-   git -C /mnt/d/cos/cos-tools fetch origin
-   git -C /mnt/d/cos/cos-tools checkout main
-   git -C /mnt/d/cos/cos-tools pull --ff-only
+   cd /mnt/d/cos/cos-tools && git fetch origin && git checkout main && git pull --ff-only
    ```
    Fail closed if `pull --ff-only` fails — do not proceed with a diverged local `main`.
 3. Start the tmux session:

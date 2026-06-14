@@ -3,7 +3,7 @@ type: session
 tags: [session]
 created: 2026-06-14
 created-at: 2026-06-14T00:00:00-07:00
-status: running
+status: done
 host-repo: cos-tools
 tmux-session: cos-tools
 claude-conversation-id: 400e1ba0-5b78-49a4-81c9-b2fc668c12ea
@@ -53,4 +53,13 @@ Not merged. Two decisions surfaced for the user: (1) dark shipped in the templat
 
 ## Termination
 
-**Sub-session work complete; both PRs open and awaiting user review — not merged.** tmux session `cos-tools` left running (idle) in case iterations are needed. Merge order: #16 first, then #17 (GitHub auto-retargets #17 to main on #16 merge). Vault companion changes already on `main` (dark theme, Daily rename). No handoffs, no post-mortem.
+**DONE — both PRs merged to `cos-tools` main (user-authorized).**
+
+- **PR #16** (theme + wikilink-lock + Attachments) squash-merged → `main` `41b26a3`.
+- **PR #17 auto-closed** when its stacked base branch (`2026-06-14-theme-selection`) was deleted on #16's merge — GitHub doesn't auto-retarget on branch *deletion*, and a closed PR whose base branch is gone can't be reopened/retargeted. Recovered by rebasing the surviving `2026-06-14-daily-rename` branch `--onto main` (replaying only the rename commit, resolving HISTORY.md + SKILL.md conflicts to keep both the theme/app.json content and the rename), force-pushing, and opening **PR #18** (clean, mergeable) which superseded #17. Squash-merged → `main` `838b2b4`. Left an explanatory comment on #17.
+- Both feature branches deleted (remote + local); tmux session `cos-tools` killed.
+- Verified on `main`: `app.json` template ships all five keys; the only remaining `Calendar/Dailies` references are intentional (HISTORY "former default" row + cos-upgrade migration logic).
+
+**Lesson:** when merging a stacked PR pair, merge the base PR **without** `--delete-branch` (or merge the stacked child first), so the child can auto-retarget — deleting the base branch on merge closes dependent PRs instead of retargeting them. Folding two concerns onto one branch would also have avoided this.
+
+Vault companion changes already on `main` (dark theme, `Calendar/Daily/` rename, wikilink-lock + Attachments in app.json). Vault manifest `baseline-commit` left at `e10370c` — a proper `cos-upgrade` pass is the right way to resync the vault's baseline to current cos-tools `main` (`838b2b4`); deferred. No handoffs, no post-mortem (recovery was clean).

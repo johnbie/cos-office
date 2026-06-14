@@ -40,7 +40,7 @@ This session runs two sequential sub-plans (two PRs).
 
 **Sub-plan 1 — theme selection (PR #16):** https://github.com/johnbie/cos-tools/pull/16 — "feat: make Obsidian theme a user-selectable concern (scaffold/onboard)". Branch `2026-06-14-theme-selection`. 7 files, +27/-6: cos-init SKILL.md (6th question + scaffold write), `templates/.obsidian/appearance.json` (dark default), README/HISTORY, cos-onboard SKILL.md + plan.md (explicit theme-preservation), cos-upgrade SKILL.md (doc clause). Not merged. Two decisions surfaced for the user: (1) dark shipped in the template vs theme-neutral-always-write; (2) cos-upgrade got a doc clause (optional offer when unset) not new behavior.
 
-**Sub-plan 2 — Dailies→Daily rename (PR #17, stacked on #16):** branch `2026-06-14-daily-rename`, base = `2026-06-14-theme-selection` (stacked to avoid SKILL.md/HISTORY.md conflicts; GitHub auto-retargets to main when #16 merges). Renames the prescribed cos-init layout path `Calendar/Dailies/` → `Calendar/Daily/` across cos-init/cos-onboard/cos-upgrade, keeps manifest key `dailies` (value only), and adds **per-move-confirmed cos-upgrade migration** for existing vaults (git mv folder + update daily-notes.json + manifest). PR link recorded on completion.
+**Sub-plan 2 — Dailies→Daily rename (PR #17, stacked on #16):** https://github.com/johnbie/cos-tools/pull/17 — "refactor: rename scaffold daily-notes folder Calendar/Dailies -> Calendar/Daily". Branch `2026-06-14-daily-rename`, base = `2026-06-14-theme-selection` (stacked to avoid SKILL.md/HISTORY.md conflicts; GitHub auto-retargets to main when #16 merges). 8 files, +17/-11. Renames the prescribed cos-init layout path `Calendar/Dailies/` → `Calendar/Daily/` across cos-init/cos-onboard/cos-upgrade, keeps manifest key `dailies` (value only), left the onboard detection table alone, and adds **per-move-confirmed cos-upgrade migration** for existing vaults (git mv folder + update daily-notes.json + manifest). Two decisions surfaced: (1) the HISTORY "never-changed defaults" bullet listed `Calendar/Dailies/` — moved it to `Calendar/Daily/` with a back-reference rather than byte-freezing (else cos-upgrade's attribution heuristic self-contradicts); (2) cos-upgrade migrates only the literal `Calendar/Dailies/` name, never a customized dailies folder (consistent with the customizations-preserved contract). Both judgment calls look right.
 
 ## Vault-side companion changes (committed directly to `main`)
 
@@ -49,4 +49,4 @@ This session runs two sequential sub-plans (two PRs).
 
 ## Termination
 
-(Filled in on completion.)
+**Sub-session work complete; both PRs open and awaiting user review — not merged.** tmux session `cos-tools` left running (idle) in case iterations are needed. Merge order: #16 first, then #17 (GitHub auto-retargets #17 to main on #16 merge). Vault companion changes already on `main` (dark theme, Daily rename). No handoffs, no post-mortem.

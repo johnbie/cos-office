@@ -39,4 +39,4 @@ See `/tmp/cos-ship-daily-writer.txt` — instructs the coder through cos-init (t
 
 ## Outcome
 
-(pending)
+**PR #22 open** — `https://github.com/johnbie/cos-tools/pull/22` (branch `2026-06-14-ship-cos-daily-writer`, 9 files +270/−21): cos-init (HISTORY + SKILL + authored-prompts/claude-md + templates/Hooks/daily-autowrite.sh + templates/Skills/cos-daily-writer/ + templates/Skills/README + templates/bootstrap.sh), cos-onboard/SKILL.md, cos-upgrade/SKILL.md. Posture expansion flagged in HISTORY. Awaiting a read-only review (session `cos-tools-review`), then user merge.

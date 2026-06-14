@@ -3,11 +3,11 @@ type: session
 tags: [session]
 created: 2026-06-13
 created-at: 2026-06-13T20:05:00-07:00
-status: draft
+status: running
 host-repo: skills
 tmux-session: cos-skills
-claude-conversation-id:
-started:
+claude-conversation-id: (none — --dangerously-skip-permissions writes no JSONL)
+started: 2026-06-13T20:10:00-07:00
 ---
 
 # 2026-06-13 agent-doctor skill

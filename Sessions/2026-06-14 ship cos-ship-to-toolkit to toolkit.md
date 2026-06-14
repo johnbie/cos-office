@@ -6,9 +6,7 @@ created-at: 2026-06-14T02:40:00
 status: draft
 host-repo: cos-tools
 tmux-session: cos-tools
-claude-conversation-id:
-started:
----
+claude-conversation-id: (tracked via tmux + branch)started: 2026-06-14T02:42:00---
 
 # 2026-06-14 ship cos-ship-to-toolkit to toolkit
 

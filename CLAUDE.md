@@ -33,6 +33,8 @@ Pre-staged at scaffold time. Contents appear lazily as work accumulates.
 | `Sessions/` | Records of running tmux Claude sub-sessions |
 | `Sessions/Archive/` | Completed session records, moved here when a sub-session ends |
 | `Agents/` | Claude Code subagent definitions: `planner`, `coder`, `writer` (symlinked into `.claude/agents/` by `bootstrap.sh`) |
+| `Skills/` | Claude Code skills the vault uses; `Skills/<name>/` wired into `.claude/skills/` by `bootstrap.sh`. A skill whose `SKILL.md` carries `cos-install: sibling` is also installed into registered sibling repos. Starts with just `README.md` |
+| `Hooks/` | Shell hooks. `rewire-claude-dir.sh` (a `PostToolUse` hook `bootstrap.sh` registers in `.claude/settings.json`) re-runs the wiring when an `Agents/`/`Skills/` file changes |
 | `Templates/` | Obsidian note templates used by the Templates plugin |
 
 Folders that are **pre-staged but populated lazily** — the parent exists from day one so the taxonomy is visible, but per-item contents only appear when their use case arises:
@@ -49,7 +51,9 @@ Folders that are **pre-staged but populated lazily** — the parent exists from 
 
 ## Agents and bootstrap
 
-The three role files in `Agents/` are **native Claude Code subagents** — invokable via the Agent/Task tool. Claude Code only auto-discovers subagents from `.claude/agents/`, so the canonical copies live in `Agents/` (for Obsidian visibility) and `bootstrap.sh` symlinks them into `.claude/agents/`. `.claude/` is gitignored, so those symlinks are per-machine; run `./bootstrap.sh` after cloning or after pulling agent changes, then restart any open session. `bootstrap.sh` also installs the `coder` subagent into each sibling code repo's `.claude/agents/`, so it is discoverable from a session launched inside that repo (the `coder` runs bound to one host repo for its lifetime).
+The three role files in `Agents/` are **native Claude Code subagents** — invokable via the Agent/Task tool. Claude Code only auto-discovers subagents from `.claude/agents/`, so the canonical copies live in `Agents/` (for Obsidian visibility) and `bootstrap.sh` symlinks them into `.claude/agents/`. `.claude/` is gitignored, so those symlinks are per-machine; run `./bootstrap.sh` after cloning or after pulling agent changes, then restart any open session.
+
+`bootstrap.sh` **auto-maps** placement — there is no hardcoded sibling or agent list. It discovers *registered* siblings (a git repo beside the vault that has a `Repos/<name>/` note — unregistered neighbors are reported under `Skipped:` and left untouched), and reads each agent's/skill's frontmatter: anything tagged `cos-install: sibling` is also installed into every registered sibling's `.claude/`. The `coder` carries that tag, so it reaches each sibling code repo where it runs bound to that host repo; `planner` and `writer` stay vault-only. The same mechanism wires `Skills/` into `.claude/skills/`. Finally, `bootstrap.sh` registers the `Hooks/rewire-claude-dir.sh` `PostToolUse` hook in `.claude/settings.json` so editing an `Agents/`/`Skills/` file re-runs the wiring automatically (a session restart is still needed to *load* a brand-new agent/skill). `bootstrap.sh` owns `.claude/settings.json`; put any per-machine settings of your own in `.claude/settings.local.json`, which it never touches.
 
 `planner` and `writer` operate against the vault; `coder` operates inside a sibling repo. When `coder` needs its own long-running process in a sibling repo (e.g. a multi-task sub-plan), launch it as a tmux sub-session per § Launching a sub-session via tmux — but it is the same subagent definition either way, not a hand-pasted prompt.
 
@@ -197,3 +201,14 @@ When per-repo skills are added (e.g. a style-checker skill for `cos-tools` promp
 | Code | Required skill(s) |
 |---|---|
 | `TOOLS` | *(none yet)* |
+
+A required skill physically reaches a repo by being authored as `Skills/<name>/` here with `cos-install: sibling` in its `SKILL.md` frontmatter; `bootstrap.sh` then installs it into that sibling's `.claude/skills/`, where the `coder`'s skill gate looks.
+
+## Dependencies
+
+Orchestration tooling this vault relies on; the `cos-doctor` skill verifies it (run it to check the environment is ready before launching sub-sessions).
+
+**CoS-core (always required):** `git`, `tmux`, `gh` (authenticated), `claude` (authenticated).
+
+**Additional CLI tools:** *(none yet)*
+**Required MCP servers:** *(none yet)*

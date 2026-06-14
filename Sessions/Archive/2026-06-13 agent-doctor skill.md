@@ -3,7 +3,7 @@ type: session
 tags: [session]
 created: 2026-06-13
 created-at: 2026-06-13T20:05:00-07:00
-status: running
+status: done
 host-repo: skills
 tmux-session: cos-skills
 claude-conversation-id: (none — --dangerously-skip-permissions writes no JSONL)
@@ -68,4 +68,8 @@ Agent equipment this repo's work assumes. Checked by `agent-doctor`.
 
 ## Termination
 
-Pending: awaiting user decision on (a) dogfooding `## Requirements` into the repo's `AGENTS.md` and (b) merging PR #1. Sub-session (`cos-skills`) still alive for follow-up edits.
+**DONE.** PR #1 merged (squash `48d2b95`), branch deleted, local `skills` main synced. tmux session `cos-skills` killed.
+
+- Shipped `skills/agent-doctor/` (SKILL.md + README), README listings updated, and **dogfooded** the convention: added repo-root `AGENTS.md` with a Skills-only `## Requirements` declaring `repo-doctor` + `agent-doctor` (no MCP — this repo's Markdown/Bash/git/gh work needs none). Three commits: skill, README refresh, dogfood.
+- **Carry-forward:** Codex skills-path ambiguity (`~/.agents/skills` per OpenAI docs vs `~/.codex/skills` third-party) is handled by checking both, but wants a live re-verify on a machine with Codex installed. Noted in the daily's open threads.
+- No handoffs created.

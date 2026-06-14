@@ -3,7 +3,7 @@ type: session
 tags: [session, review]
 created: 2026-06-14
 created-at: 2026-06-14T13:45:00-07:00
-status: running
+status: done
 host-repo: jangwonlee
 repo-code: SITE
 tmux-session: cos-jw-scope, cos-jw-cr
@@ -26,4 +26,4 @@ First real run of the planner/coder queue — we're measuring agent quality, not
 
 ## Outcome
 
-(pending — collate both reports, fold into the daily, decide any follow-up tasks)
+**Done.** `cos-jw-scope` — scope/history audit: **planner A−, coder A**. One real planner flaw: `01-003` (lint/format) reformats `01-002`'s files but declares `depends-on: [001]` only — implicit ordering not in the DAG (didn't bite; coder serialized). Coder commits atomic, conventional types accurate, Learnings high-signal. `cos-jw-cr` — code review: sound foundation, no blockers; one real bug — self-referential `--font-sans` CSS var (loaded Geist Sans never applied) — plus SHOULD-FIX metadata and nice-to-haves (CNA assets, NODE_ENV, CI concurrency, engines/.nvmrc). All findings actioned: coder fixed everything on-branch before merge; the 3 scope lessons folded into `planner.md`/`coder.md` (commit `…` — see [[2026-06-14]]). Both review sessions killed.

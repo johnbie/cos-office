@@ -66,6 +66,7 @@ Settled 2026-06-14. These become the repo's `## Requirements` block (scoped `age
 
 ## Reference
 
+- [[Main Plan]] — the multi-PR build plan (Track A ships the site; Track B adds commerce later); per-PR detail in `Sub-plans/`
 - [[cos-office]] — vault root
 - [[cos-tools]]
 - Payload MCP plugin — https://payloadcms.com/docs/plugins/mcp

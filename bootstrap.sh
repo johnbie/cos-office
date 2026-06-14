@@ -155,7 +155,26 @@ done
 echo
 if [ -f "$VAULT/Hooks/rewire-claude-dir.sh" ]; then
   mkdir -p "$VAULT/.claude"
-  cat > "$VAULT/.claude/settings.json" <<'JSON'
+
+  # The SessionEnd daily-autowrite block is included only when its hook script
+  # is present. Both hooks are VAULT-ONLY — they are wired into the vault's own
+  # .claude/settings.json here and never threaded into a sibling repo's settings.
+  session_end_block=""
+  if [ -f "$VAULT/Hooks/daily-autowrite.sh" ]; then
+    session_end_block=',
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/Hooks/daily-autowrite.sh\""
+          }
+        ]
+      }
+    ]'
+  fi
+
+  cat > "$VAULT/.claude/settings.json" <<JSON
 {
   "hooks": {
     "PostToolUse": [
@@ -164,15 +183,20 @@ if [ -f "$VAULT/Hooks/rewire-claude-dir.sh" ]; then
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/Hooks/rewire-claude-dir.sh\""
+            "command": "bash \"\$CLAUDE_PROJECT_DIR/Hooks/rewire-claude-dir.sh\""
           }
         ]
       }
-    ]
+    ]$session_end_block
   }
 }
 JSON
   echo "Wired PostToolUse rewire hook into .claude/settings.json"
+  if [ -f "$VAULT/Hooks/daily-autowrite.sh" ]; then
+    echo "Wired SessionEnd daily-autowrite hook into .claude/settings.json"
+  else
+    echo "Skipped SessionEnd daily-autowrite hook (Hooks/daily-autowrite.sh not present)"
+  fi
 else
   echo "Skipped rewire hook (Hooks/rewire-claude-dir.sh not present)"
 fi

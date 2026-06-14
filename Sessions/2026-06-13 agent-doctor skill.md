@@ -60,8 +60,12 @@ Agent equipment this repo's work assumes. Checked by `agent-doctor`.
 
 ## Coordination back to CoS
 
--
+- **PR #1 opened:** https://github.com/johnbie/skills/pull/1 — "Add agent-doctor skill: cross-agent check of declared skills + MCP servers". 4 files, +214/-1 (`skills/agent-doctor/SKILL.md` +155, `agent-doctor/README.md` +56, repo `README.md` + `skills/README.md` listing updates). Not merged.
+- Path verification done: Claude Code + Cursor confirmed via CLI help; **Codex CLI not installed on this machine** — `.agents/skills` (OpenAI docs) vs `.codex/skills` (third-party) ambiguity unresolved on disk, so the skill checks **both** and reports whichever it finds.
+- **Two decisions surfaced for orchestrator/user:**
+  1. The `## Requirements` format is a strawman no repo uses yet — including `skills` itself (no `AGENTS.md`). The skill is inert until a repo opts in. Sub-session suggests dogfooding by adding `## Requirements` to this repo's own `AGENTS.md`.
+  2. Codex column wants a live re-verify on a machine with Codex installed before fully relied on.
 
 ## Termination
 
-Filled in when the session ends. Outcome (DONE / FAILED / partial), PR URL, queue state, handoffs.
+Pending: awaiting user decision on (a) dogfooding `## Requirements` into the repo's `AGENTS.md` and (b) merging PR #1. Sub-session (`cos-skills`) still alive for follow-up edits.

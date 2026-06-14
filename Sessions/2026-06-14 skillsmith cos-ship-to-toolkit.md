@@ -6,8 +6,8 @@ created-at: 2026-06-14T02:15:00
 status: draft
 host-repo: cos-office
 tmux-session: cos-skillsmith-ship-to-toolkit
-claude-conversation-id:
-started:
+claude-conversation-id: (JSONL not located on this setup; tracked via tmux + branch)
+started: 2026-06-14T02:18:00
 ---
 
 # 2026-06-14 skillsmith cos-ship-to-toolkit

@@ -1,14 +1,16 @@
 cos-tools:
   created-by: cos-init
   created: 2026-06-12
-  baseline-commit: unknown
-  last-upgraded: null
+  baseline-commit: e10370c
+  last-upgraded: 2026-06-13
 roles:
   plan-sequencer: planner
   code-executor: coder
   vault-writer: writer
 folders:
   agents: Agents
+  skills: Skills
+  hooks: Hooks
   sessions: Sessions
   repos: Repos
   dailies: Calendar/Dailies

@@ -6,8 +6,8 @@ created-at: 2026-06-14T01:45:00
 status: draft
 host-repo: cos-tools
 tmux-session: cos-tools
-claude-conversation-id:
-started:
+claude-conversation-id: (pending — JSONL not yet flushed)
+started: 2026-06-14T01:47:00
 ---
 
 # 2026-06-14 ship cos-skillsmith in cos-tools

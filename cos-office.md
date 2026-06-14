@@ -37,7 +37,7 @@ Current period at each level. Clicking a wikilink creates the note from the matc
 ## How this vault works
 
 - **Conventions** — `CLAUDE.md` at the vault root. Read it first in every session.
-- **Daily logging** — `Calendar/Dailies/` (Daily Notes plugin opens today's note using `Templates/Daily.md`).
+- **Daily logging** — `Calendar/Daily/` (Daily Notes plugin opens today's note using `Templates/Daily.md`).
 - **Orchestration** — Claude sessions inside this vault act as orchestrator and spawn sub-sessions in the sibling repos via tmux.
 - **Sub-session records** — `Sessions/`; archived to `Sessions/Archive/` when a sub-session ends.
 - **Role files** — `Agents/` holds the three Claude Code subagents: [[planner]], [[coder]], [[writer]]. Run `./bootstrap.sh` to symlink them into `.claude/agents/` so Claude Code discovers them.

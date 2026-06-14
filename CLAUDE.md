@@ -24,7 +24,7 @@ Pre-staged at scaffold time. Contents appear lazily as work accumulates.
 
 | Folder | Purpose |
 |---|---|
-| `Calendar/Dailies/` | `YYYY-MM-DD.md` per day — granular work log |
+| `Calendar/Daily/` | `YYYY-MM-DD.md` per day — granular work log |
 | `Calendar/Weekly/` | `YYYY-Www.md` — weekly summary and review |
 | `Calendar/Monthly/` | `YYYY-MM.md` — plan-validity check |
 | `Calendar/Quarterly/` | `YYYY-Qn.md` — direction-setting and goal reset |

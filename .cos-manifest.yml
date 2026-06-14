@@ -13,7 +13,7 @@ folders:
   hooks: Hooks
   sessions: Sessions
   repos: Repos
-  dailies: Calendar/Dailies
+  dailies: Calendar/Daily
   projects: Projects
   areas: Areas
   handoffs: Handoffs

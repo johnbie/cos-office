@@ -59,7 +59,7 @@ Settled 2026-06-14. These become the repo's `## Requirements` block (scoped `age
 
 ## Open questions / next steps
 
-- **Domain — `jangwonlee.ca`** (decided 2026-06-14). Site/display name not yet set.
+- ✅ **Domain — `jangwonlee.ca`**, **site name — "Jangwon Lee"** (decided 2026-06-14). Wordmark is the name itself; a tagline carries the scope (e.g. "writing & things I build"). Distinct product brands can be introduced per-product later without renaming the site.
 - ✅ **CMS layer — keep Payload** (decided 2026-06-14). Pulls in the Payload MCP + Payload skill tooling above; trade-off (developer's CMS, beta line) accepted for no-redeploy content editing and the agent-authoring path.
 - ✅ **Payment — one-off, for specific products** (decided 2026-06-14). Stripe hosted Checkout sessions + a `payment_intent.succeeded`/`checkout.session.completed` webhook for fulfillment; no subscription/billing-portal machinery.
 - When ready to build: scaffold the repo beside the vault, give it a `Repos/<repo>/` note + repo code, and it becomes orchestratable by the `coder`.

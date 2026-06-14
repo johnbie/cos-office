@@ -3,8 +3,9 @@ type: project
 tags: [project, the-iron-court, writing, documentation]
 created: 2026-06-14
 created-at: 2026-06-14 01:42:25-07:00
-status: pending
-stage: planning
+status: completed
+stage: shipped
+completed: 2026-06-14
 ---
 
 # Iron Court Revision
@@ -68,7 +69,16 @@ The 7 principles, by contrast, map **cleanly** onto this vault's CLAUDE.md — t
 
 **P3 — The graduation chapter. ✅ Shipped 2026-06-14** (book `main` `aa71edb`, pushed). Added `chapters/07-the-realm.md` — "The Realm": court→realm widening, the `cos-*` skill catalog (`cos-init / cos-add-repo / cos-onboard / cos-upgrade / cos-doctor` + `repo-doctor` / `agent-doctor`), adoption path (`cos-doctor` → `cos-onboard` your hand-built court → `cos-add-repo`), the mapping-reference link, and the "toolkit owns plumbing, you own judgment" close. Updated `drafts/chapters-outline.md` (seven→eight chapters, added the §7 entry) and wired ch6→ch7 nav. Names `cos-tools`/`cos-office`/the skills — **safe while the book repo is private; the disclosure flag now bites before any public release.**
 
-**P4 — Polish (remaining).** Three small touches: (a) cross-link `naming-your-court` from the relevant chapter(s); (b) reflect the new ch7 in `chapters/00`'s journey framing and/or `README` so readers reach it (ch6→ch7 nav already wired); (c) the leftover P1 footnote that `jq` serves the JSON session-state path in the tooling docs. *(The `sessions.json`-vs-markdown plaintext note is already covered in `docs/the-toolkit.md`.)*
+**P4 — Polish. ✅ Shipped 2026-06-14** (book `main` `aa45249`, pushed). (a) `naming-your-court` linked from ch7's close (already linked from ch1); (b) added a §7 "The Realm" row to ch0's journey table (README points readers to ch0, so no separate README change needed); (c) `prereqs.md` `jq` note now explains it serves the Court's JSON session state, with the toolkit's markdown alternative forward-linked.
+
+## Outcome
+
+All four phases shipped to `johnbie/the-iron-court` `main` (commits `05788d1`, `d3cc958`, `1517612`, `aa71edb`, `aa45249`). The book now reads as the **manual track / story** of the same system `cos-tools` automates: scope de-inverted, worktree-locking removed, an honest `docs/the-toolkit.md` mapping reference, and `chapters/07-the-realm.md` graduating the reader to the toolkit. The narrative (Court / guild / Prince) is intact; nothing was renamed. **Revision work complete.**
+
+Two items survive the project, tracked in [[2026-06-14]] (neither is book-editing):
+
+- **Disclosure decision** — the book now names `cos-tools` (private) throughout; resolve before any public release of the (currently private) book repo.
+- **TOOLS chore** — drop `jq` from `cos-doctor`'s recommended deps (separate repo).
 
 ### Decisions resolved (2026-06-14)
 

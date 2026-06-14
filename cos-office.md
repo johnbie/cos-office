@@ -14,6 +14,7 @@ This vault is both the knowledge base and the orchestration hub for the `cos-too
 Per-repo notes live under `Repos/`. Each note describes the repo's purpose, structure, and integration points.
 
 - [[cos-tools]] — Claude Code skills toolkit: `cos-init`, `cos-add-repo`, `cos-onboard`, `cos-upgrade`, and the `install.sh` that wires them into `~/.claude/skills/`.
+- [[skills]] — public, agent-agnostic Agent Skills collection (coding standards, design diagnosis, agentic-CLI onboarding); first skill `repo-doctor`.
 
 ## Calendar
 

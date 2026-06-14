@@ -59,9 +59,9 @@ Settled 2026-06-14. These become the repo's `## Requirements` block (scoped `age
 
 ## Open questions / next steps
 
-- Confirm the real project/site name and domain.
+- **Domain — `jangwonlee.ca`** (decided 2026-06-14). Site/display name not yet set.
 - ✅ **CMS layer — keep Payload** (decided 2026-06-14). Pulls in the Payload MCP + Payload skill tooling above; trade-off (developer's CMS, beta line) accepted for no-redeploy content editing and the agent-authoring path.
-- Confirm payment provider (Stripe assumed) and the product model (one-off vs subscription).
+- Payment provider Stripe (assumed). Product model not decided, but **probably not a subscription** (leaning one-off) — confirm before building the checkout flow.
 - When ready to build: scaffold the repo beside the vault, give it a `Repos/<repo>/` note + repo code, and it becomes orchestratable by the `coder`.
 
 ## Reference

@@ -167,12 +167,12 @@ Full protocol (see also [[Sub-session Launch]] in Handbooks/ when it exists):
 
 Binding rules — these are not guidelines:
 
-- **Vault commits go directly to `main`** after each logical unit of work: daily updates, session archives, plan-row flips, handoffs, decision records. No PR ceremony for the vault itself.
+- **Vault commits go directly to `main`** after each logical unit of work: daily updates, session archives, plan-row flips, handoffs, decision records. No PR ceremony for the vault itself. **Pushing to `origin/main` is the default** — push after committing without waiting for approval. The vault has a private remote and Obsidian Sync, so keeping origin current is routine, not a remote-affecting action that needs per-instance sign-off. (Push only committed history; never sweep another session's uncommitted working-tree changes into your commit.)
 - **`cos-tools` uses feature branches + PRs.** Never commit to `cos-tools`' `main` from a sub-session. Never deploy to production from within a session.
 - **Start from latest `origin/main`** before any sibling work. Stale local `main` is the most common coordination failure. The pre-flight in § Launching a sub-session is the enforcement point.
 - **Branch naming:** `YYYY-MM-DD-<slug>`. Date is when the branch was first created, not when a task was added to it.
 - **PR description documents every command run** — discovery commands, verification steps, deploy plan. A reviewer (human or future Claude) should be able to reproduce the session from the PR description alone.
-- **`gh pr create --body-file` is the only remote-affecting step** the agent takes unilaterally. Anything that mutates shared state beyond that (merging, releasing, pushing to `main`) requires explicit user instruction.
+- **In sibling repos (`cos-tools`, `skills`), `gh pr create --body-file` is the only remote-affecting step** the agent takes unilaterally. Anything that mutates shared state beyond that (merging, releasing, pushing to a sibling's `main`) requires explicit user instruction. (This constraint is about the sibling repos — pushing the *vault* to its own `origin/main` is the default, per the first rule above.)
 
 ## Post-mortems
 

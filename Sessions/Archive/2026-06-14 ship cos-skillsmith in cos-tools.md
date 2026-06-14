@@ -3,11 +3,13 @@ type: session
 tags: [session]
 created: 2026-06-14
 created-at: 2026-06-14T01:45:00
-status: draft
+status: done
 host-repo: cos-tools
 tmux-session: cos-tools
-claude-conversation-id: (pending — JSONL not yet flushed)
+claude-conversation-id: (JSONL not located in projects dir on this setup; tracked via PR #19)
 started: 2026-06-14T01:47:00
+ended: 2026-06-14T01:58:00
+pr: https://github.com/johnbie/cos-tools/pull/19
 ---
 
 # 2026-06-14 ship cos-skillsmith in cos-tools
@@ -35,4 +37,6 @@ The exact prompt the orchestrator pastes (see § Coordination). Points the coder
 
 ## Termination
 
-Filled when the session ends: outcome (DONE / FAILED / partial), PR URL, branch state.
+**DONE** — PR #19 opened: https://github.com/johnbie/cos-tools/pull/19 (`2026-06-14-ship-cos-skillsmith`). Three logical commits, nothing touched `main`. Files (8): cos-init `HISTORY.md`, `SKILL.md`, `authored-prompts/claude-md.md`, `templates/Skills/README.md`, the new `templates/Skills/cos-skillsmith/{SKILL.md, authored-prompts/skill-author.md}`; cos-onboard `SKILL.md`; cos-upgrade `SKILL.md`. Coder reported all verifications passed (valid frontmatter, no hardcoded `/mnt/d/cos/cos-office` paths in templates, "ships with only its README" claims updated, HISTORY format matched). cos-upgrade given explicit detect+install logic (HISTORY row drives attribution, but its apply step is per-delta explicit).
+
+**Awaiting:** user review + merge of PR #19 (sibling merges are the user's call). tmux session `cos-tools` left running for now.

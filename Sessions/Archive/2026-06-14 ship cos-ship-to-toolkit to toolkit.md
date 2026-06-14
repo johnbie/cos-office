@@ -33,4 +33,10 @@ Built from the cos-ship-to-toolkit procedure, seeded with: proven commit `cc783c
 
 ## Termination
 
-Filled when the session ends: outcome, PR URL, branch state.
+**DONE** — PR #21 opened: https://github.com/johnbie/cos-tools/pull/21 (`2026-06-14-ship-cos-ship-to-toolkit`). 3 commits, 7 files (+159/−7), nothing touched `main`. Mirrors PR #19's structure exactly: cos-init (HISTORY row, SKILL.md step-3 bullet + enumeration fixes, authored claude-md.md layout row, templates/Skills/README, the new `templates/Skills/cos-ship-to-toolkit/SKILL.md`), cos-onboard self-contained install, cos-upgrade Phase-2 detect + Phase-4 step 2b apply. Orchestrator verification passed: **0 hardcoded `/mnt/d/cos/*` paths** in the shipped template, all "ships with" enumerations updated, no CLAUDE.md behavioral section (mechanical tool, correct).
+
+**First real use of `cos-ship-to-toolkit` — dogfooded** (invoked the skill to ship itself). The skill's own procedure drove the flow.
+
+**Coordination note:** PR #20 (`docs(cos-doctor): drop jq`, another session) is also open and edits `authored-prompts/claude-md.md` — but a **different section** (Dependencies) than #21's edit (Skills/ folder layout), so the two merge without conflict regardless of order.
+
+**Awaiting:** user merge of PR #21 (sibling merges are the user's call). tmux `cos-tools` left running in case review revisions are needed.

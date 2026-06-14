@@ -7,7 +7,7 @@ status: running
 host-repo: jangwonlee
 repo-code: SITE
 tmux-session: cos-jangwonlee
-claude-conversation-id: (pending capture)
+claude-conversation-id: (none — --dangerously-skip-permissions writes no JSONL)
 branch: 2026-06-14-app-skeleton
 project: Personal Site
 sub-plan: "01"

@@ -4,6 +4,7 @@ description: Delegate to this role when code tasks exist in the queue for a spec
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 maxTurns: 50
+cos-install: sibling
 ---
 
 # coder — Code Executor

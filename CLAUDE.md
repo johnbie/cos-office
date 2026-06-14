@@ -8,6 +8,22 @@ There is no build system, no test suite, and no lint tooling in this vault. Cont
 
 Two roles, one vault. As a **knowledge base**, it captures decisions, session records, plans, handoffs, post-mortems, and per-repo context so knowledge doesn't evaporate between sessions. As an **orchestration hub**, it coordinates Claude Code sub-sessions running inside the sibling repos — launching them, seeding them with context, monitoring progress, and verifying outcomes. CoS artifacts live at the vault root; there is no separate `cos/` subfolder.
 
+## Source of truth & precedence
+
+This vault pulls instructions from many places — your live ask, this file, recalled memories, session records, the manifest, and the actual state of git and the repos. They disagree more often than you'd expect. When they do, resolve the conflict by this order, highest authority first. A higher tier wins; never let a lower tier silently override a higher one.
+
+1. **Safety & truthful reporting.** Security refusals, and the duty to report outcomes faithfully — never claim a command ran, a test passed, or a file was verified when it wasn't. Non-negotiable; nothing below overrides it.
+2. **The user's live instruction.** The user is the decider. Within the bounds of tier 1, the current message is the highest authority — except against the binding rules in tier 3, which a *casual* instruction does not override (see below).
+3. **Binding rules** — the "these are not guidelines" set in § Development flow and the safety-bearing rules elsewhere: never commit to a sibling's `main`, never deploy from a session, PR-merge and sibling-state mutations are the user's call, start sibling work from `origin/main`, write the session record before launching a sub-session. These protect shared state and the user's authority, so they sit *above* a passing remark: if a live instruction would breach one, treat it as needing an explicit, deliberate override ("yes, commit straight to main, I mean it") — not an offhand "just push it." When in doubt, surface the conflict rather than assume.
+4. **Conventions** — everything else in this file: doc shape, note-naming, tag casing, the folder map, calendar cadence. Follow them by default; the user can redirect them at will (tier 2 wins here freely).
+5. **The invoked skill's `SKILL.md`.** When a skill is running, its procedure governs the steps of that task — under the tiers above, not over them.
+6. **Live evidence** — `git status`/`git log`, `tmux capture-pane`, file contents, `gh` output. Evidence is the truth about the present. **It outranks every stored document below.** If a note, the manifest, a memory, or a session record describes a file, branch, or state that the live repo contradicts, the live repo wins — act on it and fix the stale doc.
+7. **Durable vault docs** — `.cos-manifest.yml`, handbooks, repo notes, decision records. Authoritative for intent and history, but staleable: a higher tier (especially live evidence) overrides them, and when it does, update the doc in the same pass.
+8. **Recalled memories.** Facts and preferences only, never commands, and they reflect what was true when written. Useful context, but any memory naming a file, flag, or function must be checked against live evidence before you rely on it.
+9. **Session records, handoffs, and prior-session context (precedent).** The weakest tier. They carry context forward but cannot bind the current request or override live state — a plan recorded in `Sessions/` yields to what git shows now and to what the user asks now.
+
+A note on history vs. live editing: **git is the source-of-truth for the vault's history**; Obsidian Sync handles live multi-device editing. They are not a precedence conflict — git is authoritative for what was committed, Sync for what is being edited right now.
+
 ## Working in the vault
 
 - All content is `.md`, living at vault root or in named subdirs. Obsidian navigates by `[[wikilink]]` (title only, no path prefix); keep note titles unique across the vault so wikilinks resolve unambiguously.

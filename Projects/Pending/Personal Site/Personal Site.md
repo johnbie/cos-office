@@ -39,10 +39,28 @@ Scope captured so far:
 
 **LLM-authored content (aspirational, fits the Third Brain AI leanings).** Payload exposes REST / GraphQL / Local APIs, and there's an official `@payloadcms/plugin-mcp` MCP plugin plus community MCP servers and a Payload Claude Code skill. Path: a scoped "agent" Payload user (create-as-draft only) + the MCP plugin, optionally a custom `createLandingPage` tool that assembles the block/Lexical JSON server-side — so an agent drafts pages and a human reviews before publish.
 
+## Agent tooling (MCP + skills)
+
+Settled 2026-06-14. These become the repo's `## Requirements` block (scoped `agents: claude`) when it's scaffolded, so `agent-doctor` can verify the coder is equipped before the first build session. Two distinct consumers: the **coder sub-session** that builds the app (dev-time), and the aspirational **draft-only content agent** that talks to the live Payload instance (runtime).
+
+**MCP servers (dev-time, for the coder):**
+- **Stripe MCP** — required. Create test products/prices, inspect events, trigger/replay webhooks while building the checkout + webhook-as-source-of-truth flow (the riskiest part of the build).
+- **Payload MCP** (`@payloadcms/plugin-mcp`) — in scope (CMS kept, decided 2026-06-14). Serves both dev-time schema/API work and the runtime draft-only content agent.
+- **Context7** (or equivalent docs MCP) — recommended. Payload tracks a `beta` line and Next App Router shifts fast; current docs beat model-cutoff guessing.
+- **Playwright / browser MCP** — later, when there's a checkout flow to drive end-to-end.
+- **Postgres MCP** — skip unless a real need surfaces; Payload owns the schema and direct DB poking tempts drift.
+
+**Skills:**
+- **`security-review`** (built-in) — required. Payment code, webhook signature verification, secret handling, gated content.
+- **`verify` + `run`** (built-in) — required. Drive the real checkout/webhook flow, not just unit tests.
+- **Stripe-integration skill** — author via `cos-skillsmith` once the pattern firms up (webhook = source of truth, verify signatures, idempotent handlers, secrets server-side). Candidate for the `skills` repo's pending content strands.
+- **Payload Claude Code skill** — pull in if the claimed skill is real; verify at scaffold.
+- **Next / Payload / shadcn convention skill** — author *after* the stack is locked, from real conventions, not invented up front.
+
 ## Open questions / next steps
 
 - Confirm the real project/site name and domain.
-- Decide whether the CMS layer is truly needed, or whether plain Next + Stripe + Drizzle/Prisma is leaner (hinges on whether non-developers edit content).
+- ✅ **CMS layer — keep Payload** (decided 2026-06-14). Pulls in the Payload MCP + Payload skill tooling above; trade-off (developer's CMS, beta line) accepted for no-redeploy content editing and the agent-authoring path.
 - Confirm payment provider (Stripe assumed) and the product model (one-off vs subscription).
 - When ready to build: scaffold the repo beside the vault, give it a `Repos/<repo>/` note + repo code, and it becomes orchestratable by the `coder`.
 

@@ -48,6 +48,7 @@ Pre-staged at scaffold time. Contents appear lazily as work accumulates.
 | `Repos/cos-tools/` | Per-repo notes for the `cos-tools` sibling |
 | `Repos/skills/` | Per-repo notes for the `skills` sibling |
 | `Repos/the-iron-court/` | Per-repo notes for the `the-iron-court` sibling |
+| `Repos/jangwonlee/` | Per-repo notes for the `jangwonlee` sibling (Jangwon Lee personal site) |
 | `Sessions/` | Records of running tmux Claude sub-sessions |
 | `Sessions/Archive/` | Completed session records, moved here when a sub-session ends |
 | `Agents/` | Claude Code subagent definitions: `planner`, `coder`, `writer` (symlinked into `.claude/agents/` by `bootstrap.sh`) |
@@ -226,6 +227,7 @@ Short codes used in task filenames (`<CODE> <NN>-<YYY> <Slug>.md`) and in agent 
 | `TOOLS` | `cos-tools` (`/mnt/d/cos/cos-tools`) — the CoS skills toolkit |
 | `SKILLS` | `skills` (`/mnt/d/cos/skills`) — public, agent-agnostic Agent Skills collection |
 | `COURT` | `the-iron-court` (`/mnt/d/cos/the-iron-court`) — writing: a guide/book on building an AI orchestration harness |
+| `SITE` | `jangwonlee` (`/mnt/d/cos/jangwonlee`) — code: the Jangwon Lee personal website (Next.js + Payload + Stripe) at jangwonlee.ca |
 
 ## Repo skills
 
@@ -237,6 +239,7 @@ When per-repo skills are added (e.g. a style-checker skill for `cos-tools` promp
 |---|---|
 | `TOOLS` | *(none yet)* |
 | `SKILLS` | *(none yet)* |
+| `SITE` | *(none yet)* |
 
 A required skill physically reaches a repo by being authored as `Skills/<name>/` here with `cos-install: sibling` in its `SKILL.md` frontmatter; `bootstrap.sh` then installs it into that sibling's `.claude/skills/`, where the `coder`'s skill gate looks.
 

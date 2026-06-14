@@ -16,6 +16,7 @@ Per-repo notes live under `Repos/`. Each note describes the repo's purpose, stru
 - [[cos-tools]] — Claude Code skills toolkit: `cos-init`, `cos-add-repo`, `cos-onboard`, `cos-upgrade`, and the `install.sh` that wires them into `~/.claude/skills/`.
 - [[skills]] — public, agent-agnostic Agent Skills collection (coding standards, design diagnosis, agentic-CLI onboarding); first skill `repo-doctor`.
 - [[the-iron-court]] — writing: a guide/book on building an AI orchestration harness; the public, teach-it-yourself sibling of the CoS pattern.
+- [[jangwonlee]] — code: the Jangwon Lee personal website (Next.js + Payload + Stripe) at jangwonlee.ca; greenfield, built in phases.
 
 ## Calendar
 

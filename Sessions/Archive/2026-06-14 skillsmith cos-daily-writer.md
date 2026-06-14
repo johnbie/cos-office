@@ -3,7 +3,7 @@ type: session
 tags: [session]
 created: 2026-06-14
 created-at: 2026-06-14T03:00:00
-status: draft
+status: done
 host-repo: cos-office
 tmux-session: cos-skillsmith-daily-writer
 claude-conversation-id: (tracked via tmux + branch)
@@ -34,4 +34,14 @@ Built from `Skills/cos-skillsmith/authored-prompts/skill-author.md`, expanded fo
 
 ## Termination
 
-Filled when the session ends: outcome, artifact paths, restart/enable note.
+**DONE** — three artifacts authored, verified (gate #2), merged `--no-ff` to vault `main` (`4076930`), bootstrap re-wired, pushed:
+
+- `Skills/cos-daily-writer/SKILL.md` — on-demand path + hook documentation.
+- `Hooks/daily-autowrite.sh` — SessionEnd hook. Verified: loop-guard first; `set -e`-safe (`&&`/`||` exemptions, `read -d ''` has `|| true`); no-jq grep fallback; Pacific-time day; >4KB sanity guard; fully detached (`setsid` + bg + I/O redirect) so session exit never blocks; prompt via env var (no quoting hazard); writer stages only the daily.
+- `bootstrap.sh` — extends the settings.json heredoc with a conditional `SessionEnd` block (switched `<<'JSON'`→`<<JSON`, escaped the rewire `\$CLAUDE_PROJECT_DIR` to stay literal). Generated `settings.json` validated as JSON with both `PostToolUse` + `SessionEnd`.
+
+**Restart needed** to load the skill AND to activate the SessionEnd hook (this session predates the wiring). **First real proof comes at the next session's end** — the hook should spawn the headless writer and smart-merge into that day's daily.
+
+**Known minor limitations (v1, acceptable):** the headless writer's `git push` can fail on a non-fast-forward race (commit stays local, logged to `/tmp/cos-daily-autowrite.log`, picked up next push); detached process could be killed mid-write if the machine closes immediately after exit.
+
+**Next:** prove it (watch a session-end), then ship to the toolkit via `cos-ship-to-toolkit` (the hook is a new shipped hook — a posture expansion to flag at ship time).

@@ -42,7 +42,7 @@ Three intended strands, all delivered as skills:
 
 **Validation:** manual — install a skill and invoke it from an agent session against a real repo. No build or automated test.
 
-**Remote / publishing:** **public** repo (contrast `cos-tools`, which is private). As of 2026-06-13 the repo is local-only (genesis commit `1ef3f7a`); creating the public GitHub remote is pending explicit go-ahead. Target platform is WSL Linux first.
+**Remote / publishing:** **public** repo (contrast `cos-tools`, which is private) at https://github.com/johnbie/skills, pushed 2026-06-13. `origin` uses SSH (`git@github.com:johnbie/skills.git`) — HTTPS push fails in this WSL setup because the `gh` credential helper needs a TTY. Target platform is WSL Linux first.
 
 **Integration points:** standalone, like `cos-tools` — no runtime dependency on this vault or any sibling. It writes into `~/.claude/skills/` on the user's machine. Within the vault, it is orchestrated the same way as any sibling: sub-sessions run against it under the conventions in `CLAUDE.md`. License: not yet specified.
 

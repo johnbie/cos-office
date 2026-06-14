@@ -42,3 +42,17 @@ Gotcha: keep generated migration files LF (`git ls-files --eol`); Payload's gene
 - [[02 Payload and Postgres]]
 - [[03 Deploy Pipeline]]
 - Payload migrations — https://payloadcms.com/docs/database/migrations
+
+## Findings
+
+- Migration config: `postgresAdapter` got `push: false` (never auto-push; always migration-driven) and `migrationDir: <root>/migrations`. Scripts added: `migrate`, `migrate:create`, `migrate:status`, plus a `payload` passthrough — the single home for migration tooling.
+- The Payload CLI auto-loads `.env`/`.env.local` itself via Next's env loader (`payload/dist/bin/loadEnv.js` → `@next/env`), so the scripts are plain `payload …` with no `--env-file` needed.
+- Initial migration generated against the empty DB: `migrations/20260614_234209_initial.{ts,json}` + `migrations/index.ts`. With `collections: []` it captures Payload's base/system tables (`payload_migrations`, `payload_preferences`, `payload_locked_documents`, relationships). `Users` is intentionally NOT here — it's a follow-on migration in 02-004.
+- Clean-from-empty round trip verified: `docker compose down -v` (drop volume) → `db:up` → `migrate` → `Migrated: 20260614_234209_initial (296ms) … Done.` No errors.
+- `payload-types.ts` is generated as a side effect when the CLI loads the config; tracked it (Payload convention — app code imports from it). It carries a `/* eslint-disable */` header that eslint flagged as an "unused directive" warning, so `payload-types.ts` and `migrations/**` are now excluded from eslint + prettier. `npm run lint` is clean (exit 0, no warnings); `typecheck` and `build` green.
+
+## Learnings
+
+- **The blocker of this sub-plan was ESM, not the DB.** Payload 3 is ESM-only. Without `"type": "module"` in `package.json`, the Payload CLI's tsx loader transpiles `payload.config.ts` to CommonJS and `require()`s the ESM-only adapter/richtext packages → `ERR_REQUIRE_ESM` (and `ERR_REQUIRE_ASYNC_MODULE` from richtext-lexical's top-level await) on Node ≥20.19 where `require(esm)` is default-on. Adding `"type": "module"` makes tsx emit ESM + `import()`, fixing it on every Node version. **Do this in 02-001 next time** (it's part of the canonical Payload Next-native install) so the CLI works the moment the config exists. `next build` is unaffected by the switch.
+- Things that did NOT work and why: `--use-swc` (needs `@swc-node/register`, not installed — don't add it); `NODE_OPTIONS=--no-experimental-require-module` (just moves the error to `ERR_REQUIRE_ESM`); downgrading to Node 20.18.2 (tsx still emits CJS without `type:module`). The single correct fix is `type:module`.
+- Context7 was unavailable; the migration CLI surface (`migrate` / `migrate:create` / `migrate:status`, `push`, `migrationDir`) was confirmed from the installed `payload` bin + Payload docs.

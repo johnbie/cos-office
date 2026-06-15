@@ -37,3 +37,14 @@ Bring `.env.example` in line with the env surface Payload + Postgres actually in
 - [[02 Payload and Postgres]]
 - [[01 App Skeleton]]
 - Payload config — https://payloadcms.com/docs/configuration/overview
+
+## Findings
+
+- The code reads exactly two env vars (`grep process.env.* payload.config.ts app collections`): `DATABASE_URL` and `PAYLOAD_SECRET`. No additional Payload env surfaced — no `serverURL`/preview secret is configured at this stage, so none was added. The "No email adapter" warning is informational (Payload logs email to console) and needs no env.
+- The 01-004 placeholders were already shape-correct; this task tightened the comments rather than fixing wrong values: `DATABASE_URL` now explicitly states it matches `docker-compose.yml` (verified: compose `POSTGRES_USER=user` / `POSTGRES_PASSWORD=password` / `POSTGRES_DB=jangwonlee`, port `5432` ↔ `postgres://user:password@localhost:5432/jangwonlee`), `PAYLOAD_SECRET` got a generation hint (`openssl rand -hex 32`), and the stale "nothing here is functional yet" header was corrected (sub-plan 02 vars are now live).
+- Tracking confirmed: `git check-ignore .env.example` exits 1 (tracked); `git check-ignore .env` matches (ignored). The `!.env.example` negation from 01-004 still holds. Stripe (sub-plan 05) rows left intact.
+- Docs-only commit (no `.ts`/source touched); `npm run lint` clean. Build unaffected — `.env.example` is not compiled and source is unchanged since 02-004's green build.
+
+## Learnings
+
+- Keep `.env.example` to vars the code actually reads — a quick `grep -roE 'process\.env\.[A-Z_]+'` over `payload.config.ts`/`app`/`collections` is the source of truth and prevents documenting env the app never consumes.

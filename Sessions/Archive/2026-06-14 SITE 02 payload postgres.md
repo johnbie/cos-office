@@ -3,7 +3,7 @@ type: session
 tags: [session]
 created: 2026-06-14
 created-at: 2026-06-14T16:30:00-07:00
-status: running
+status: done
 host-repo: jangwonlee
 repo-code: SITE
 tmux-session: cos-jangwonlee
@@ -46,4 +46,6 @@ Implement sub-plan `02 Payload and Postgres` as one PR against `johnbie/jangwonl
 
 ## Outcome
 
-_(pending)_
+**Done — PR #2 merged.** All 5 tasks `todo`→`done/`, one commit each on `2026-06-14-payload-postgres`: `d79c08d` (Payload integration + route move), `383ed61` (docker-compose Postgres), `380d098` (migrations + schema), `bda0145` (Users + auth), `a3762a4` (.env.example). Payload admin verified (HTTP 200 shell + login "Authentication Passed" + JWT + authenticated /me); migrations round-trip from empty; exact-pinned `payload@3.85.1`. Then a full review pass (see [[2026-06-14 SITE 02 review sessions]]): clean/ship-worthy, Planner A−/Coder A, big diff confirmed benign (lockfile + route move). Review fixes applied on-branch — `a189295` (Postgres→loopback), `45d9bb5` (env fail-fast), `aa43eaf` (pin sass), `d965eaf` (admin-gating note). CI green. **PR #2 squash-merged (`7faa1aa`)**; local main synced; `cos-jangwonlee` killed.
+
+**Carry-forward:** configure **Context7 MCP** before the Payload-heavy sub-plans 05/06/07 (02 shipped on npm-registry/bin fallback). Next build step: sub-plan **03 Deploy Pipeline** (then 04 home, 05 blog, 06 landing pages).

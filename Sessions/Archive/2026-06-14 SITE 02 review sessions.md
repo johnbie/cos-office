@@ -3,7 +3,7 @@ type: session
 tags: [session, review]
 created: 2026-06-14
 created-at: 2026-06-14T17:05:00-07:00
-status: running
+status: done
 host-repo: jangwonlee
 repo-code: SITE
 tmux-session: cos-site02-scope, cos-site02-cr
@@ -26,4 +26,13 @@ Review point for sub-plan 02 before merge. Payload integration is the finickiest
 
 ## Outcome
 
-(pending — collate both, decide what's worth applying, then user merges)
+**Clean, ship-worthy — fixes applied + MERGED.** Both reviews: no blockers.
+- **Code review:** sound Payload Next-native scaffold. Verified — route groups don't collide, sub-plan 01 frontend survived the restructure intact (pure rename), migration sane/matches config/reversible (CASCADE down, applies from empty), `push:false` migration-driven, secrets clean (only `.env.example` tracked, server-side). Findings: SHOULD-FIX (Postgres port on `0.0.0.0`) + 3 NICE (env fail-fast, transitive `sass`, admin-gating note).
+- **Scope audit:** Planner A− / Coder A. Headline risk cleared — −7,102 = lockfile regen (7,094) + R100 route-group move + 2 benign config edits; no code lost. Planner miss: assumed Users as a follow-on migration (Payload auto-provisions auth tables in the first migration); coder caught it, didn't fabricate a diff. Coder nit: `type:module` folded into the migrations commit vs integration commit.
+
+**Applied all (user chose SHOULD-FIX + nice-to-haves):** `a189295` (port→loopback), `45d9bb5` (env fail-fast), `aa43eaf` (pin sass), `d965eaf` (admin-gating comment). CI green (lint/typecheck/build). **PR #2 squash-merged (`7faa1aa`)**, local main synced, `cos-jangwonlee` + the two review sessions killed.
+
+**Follow-ups beyond the PR:**
+- **Context7 MCP unavailable** — coder shipped 02 on npm-registry/bin fallback; configure Context7 before the Payload-heavy sub-plans 05/06/07. Orchestrator action item.
+- Optional agent-def tweaks (niche/Payload-specific): planner — model Users with the initial schema (auth tables auto-provision in migration #1); coder — put `type:module` in 02-001 so the integration commit is CLI-runnable alone.
+- Stray tmux sessions `cos-jw-scope`/`cos-jw-cr` (created 20:20, not orchestrator-launched here) left untouched.

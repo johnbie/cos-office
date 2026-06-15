@@ -46,6 +46,11 @@ bytes="$(wc -c < "$tpath" 2>/dev/null || echo 0)"
 
 PROJECT="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
+# Model for the headless writer. Dailies are a log-merge/summarization task, so
+# Sonnet is the right tier — cheaper and faster than Opus with ample quality,
+# and this fires on every session-end. Override with DAILY_MODEL if needed.
+DAILY_MODEL="${DAILY_MODEL:-sonnet}"
+
 # Day assignment uses PACIFIC time (vault convention), not UTC or local.
 day="$(TZ=America/Vancouver date +%F)"
 target="$PROJECT/Calendar/Daily/$day.md"
@@ -70,8 +75,8 @@ PROMPT
 # (--dangerously-skip-permissions). The prompt rides in via an exported env var
 # (no shell-quoting hazard from a multi-line, punctuation-heavy string), and the
 # loop-guard var rides along so the writer's own SessionEnd no-ops.
-COS_DAILY_PROMPT="$prompt" COS_DAILY_AUTOWRITE=1 setsid bash -c \
-  'claude -p "$COS_DAILY_PROMPT" --dangerously-skip-permissions >/tmp/cos-daily-autowrite.log 2>&1' \
+COS_DAILY_PROMPT="$prompt" COS_DAILY_MODEL="$DAILY_MODEL" COS_DAILY_AUTOWRITE=1 setsid bash -c \
+  'claude -p "$COS_DAILY_PROMPT" --model "$COS_DAILY_MODEL" --dangerously-skip-permissions >/tmp/cos-daily-autowrite.log 2>&1' \
   </dev/null &>/dev/null &
 
 exit 0

@@ -64,7 +64,7 @@ You are the CoS daily autowriter, running headless after a Claude Code session e
 
 1. Read the session transcript at: $tpath
 2. Read the existing daily note at: $target . If it does not exist, create it from the template at $template, replacing the {{date}} placeholders with the date $day and the time stamped in Pacific (offset -07:00 or -08:00 per DST).
-3. SMART-MERGE a concise summary of what the session accomplished into the daily's existing structure — under ## Did (bold-topic blocks + bullets), ## Notes, and ## Open threads as appropriate. Add ONLY what is not already captured. Never clobber, reorder, or duplicate hand-written content; if a point is already present, skip it. Match the existing note's voice and the CLAUDE.md communication style (direct, no filler, technical substance verbatim).
+3. SMART-MERGE a TERSE summary of what the session accomplished into the daily's existing structure — under ## Did (bold-topic blocks + bullets), ## Notes, and ## Open threads as appropriate. Keep it tight, per CLAUDE.md § Communication style: short bullets, one line each wherever possible; lead with the outcome; cut filler, hedging, and narrative connective tissue; prefer a single bullet over a multi-sentence paragraph. Preserve technical substance verbatim (commit shas, paths, PR numbers, error strings) — terseness never drops those. Add ONLY what is not already captured. Never clobber, reorder, or duplicate hand-written content; if a point is already present, skip it.
 4. Stage ONLY the daily note and commit it: cd $PROJECT && git add "$target" && git commit -m "daily $day: session autolog" && git push
 5. If the session did nothing worth logging, make no change and do not commit.
 PROMPT

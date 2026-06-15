@@ -17,7 +17,7 @@ When the user or orchestrator wants today's work captured:
 2. **Read the existing daily.** If `Calendar/Daily/$day.md` exists, read it — you are merging into it, not replacing it. If it does not exist, create it from `Templates/Daily.md`, replacing the `{{date}}`/`{{time}}` placeholders with the Pacific date and a `created-at` timestamp carrying the Pacific offset (`-07:00` in PDT, `-08:00` in PST).
 3. **Gather the session context** — the transcript span, session record, or whatever the work to log is. Don't author blind; summarize what actually happened.
 4. **Smart-merge** the summary into the daily's existing structure (see the shape below). Add **only what is not already captured** — never clobber, reorder, or duplicate hand-written content. If a point is already present, skip it. Decisions and surfaced judgment calls go under `## Notes`; unfinished work and follow-ups go under `## Open threads`.
-5. **Match voice.** Follow CLAUDE.md § Communication style — direct, no filler, technical substance (commits, paths, PR numbers, error strings) verbatim.
+5. **Match voice — keep it terse.** Follow CLAUDE.md § Communication style: direct, short bullets (one line each wherever possible), no filler/hedging/narrative prose; lead with the outcome. Prefer a single bullet over a multi-sentence paragraph. Technical substance (commits, paths, PR numbers, error strings) stays verbatim — terseness never drops those.
 6. **Commit direct to `main` and push** — per dev-flow, the vault takes daily updates straight to `main`, no PR:
 
    ```sh
@@ -48,7 +48,7 @@ created-at: YYYY-MM-DDTHH:mm:ss-07:00
 
 ## Did
 **Bold topic block.**
-- bullets of what happened, with commits/PRs/paths verbatim
+- terse bullets of what happened, one line each where possible, with commits/PRs/paths verbatim
 
 ## Notes
 - decisions, surfaced judgment calls, context worth keeping
@@ -57,7 +57,7 @@ created-at: YYYY-MM-DDTHH:mm:ss-07:00
 - unfinished work, follow-ups, carried items
 ```
 
-`## Did` is organized as bold topic blocks (one per workstream) followed by bullets. The merge appends a new block or extends an existing one — it does not flatten the structure.
+`## Did` is organized as bold topic blocks (one per workstream) followed by bullets. Keep bullets tight — a bold block groups several one-line bullets, not multi-sentence paragraphs. The merge appends a new block or extends an existing one — it does not flatten the structure.
 
 ## Cadence rollups
 

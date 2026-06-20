@@ -6,7 +6,7 @@ created-at: 2026-06-20T16:20:26-07:00
 status: active
 host-repo: cos-tools
 tmux-session: cos-tools
-claude-conversation-id: TBD
+claude-conversation-id: 3fbd49f0-fe6f-4039-88a5-44ac90a76b1b
 started: 2026-06-20T16:20:26-07:00
 ---
 
@@ -27,6 +27,8 @@ Built and pasted as the sub-session's first message (see Step 2). Points the cod
 ## Coordination back to CoS
 
 - Branch `2026-06-20-stations` off `cos-tools` `origin/main`. Never commit to `cos-tools` main; only `gh pr create` is unilateral.
+- PR #24 open: https://github.com/johnbie/cos-tools/pull/24 — 4 commits (cos-init template+steps, HISTORY row, cos-onboard self-contained, cos-upgrade detect+apply). Orchestrator verify passed: 0 hardcoded vault paths; HISTORY row states both staleness + customization; cos-upgrade has Phase-2 detect + Phase-4 apply; cos-onboard self-contained; manifest + gitignore + action-station tune all present.
+- Awaiting user merge (sibling merge is the user's call). After merge: update office manifest stamp if warranted, then archive this record.
 
 ## Termination
 

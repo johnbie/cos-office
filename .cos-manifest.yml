@@ -9,6 +9,7 @@ roles:
   vault-writer: writer
 folders:
   agents: Agents
+  stations: Stations
   skills: Skills
   hooks: Hooks
   sessions: Sessions

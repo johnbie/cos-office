@@ -21,3 +21,7 @@ Untitled*.md
 
 # Per-author working notes inside repo folders
 Repos/*/Drafts/
+
+# Station secrets — real configs/keys stay local; commit mcp.example.json instead
+Stations/*/.env
+Stations/*/mcp.local.json

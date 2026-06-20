@@ -52,6 +52,7 @@ Pre-staged at scaffold time. Contents appear lazily as work accumulates.
 | `Sessions/` | Records of running tmux Claude sub-sessions |
 | `Sessions/Archive/` | Completed session records, moved here when a sub-session ends |
 | `Agents/` | Claude Code subagent definitions: `planner`, `coder`, `writer` (symlinked into `.claude/agents/` by `bootstrap.sh`) |
+| `Stations/` | Functional "desk" definitions — each `Stations/<name>/` holds a station's `CLAUDE.md` (persona + SOP) and `mcp.json` (its scoped MCP servers); spun up as a sub-session via `claude --mcp-config <file> --strict-mcp-config`. Tools and responsibilities attach to the station, not its occupant. See `Stations/README.md` |
 | `Skills/` | Claude Code skills the vault uses; `Skills/<name>/` wired into `.claude/skills/` by `bootstrap.sh`. A skill whose `SKILL.md` carries `cos-install: sibling` is also installed into registered sibling repos. Starts with just `README.md` |
 | `Hooks/` | Shell hooks. `rewire-claude-dir.sh` (a `PostToolUse` hook `bootstrap.sh` registers in `.claude/settings.json`) re-runs the wiring when an `Agents/`/`Skills/` file changes |
 | `Templates/` | Obsidian note templates used by the Templates plugin |

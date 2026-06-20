@@ -3,7 +3,7 @@ type: session
 tags: [session, ship-to-toolkit, stations]
 created: 2026-06-20
 created-at: 2026-06-20T16:20:26-07:00
-status: active
+status: done
 host-repo: cos-tools
 tmux-session: cos-tools
 claude-conversation-id: 3fbd49f0-fe6f-4039-88a5-44ac90a76b1b
@@ -32,4 +32,4 @@ Built and pasted as the sub-session's first message (see Step 2). Points the cod
 
 ## Termination
 
-Filled in when the session ends. Outcome (DONE / FAILED / partial), PR URL, merge state (user's call).
+DONE. PR #24 (https://github.com/johnbie/cos-tools/pull/24) — 4 commits across cos-init / HISTORY / cos-onboard / cos-upgrade — verified by the orchestrator and **merged by the user** into `cos-tools` `main` (merge `c1a2e00`). Branch `2026-06-20-stations` deleted. Office manifest stamp bumped: `baseline-commit` → `c1a2e00`, `last-upgraded` → 2026-06-20 (the Stations convention moved the baseline). The Stations capability now ships to new vaults (cos-init), migrates to existing ones (cos-upgrade), and reaches onboarded ones (cos-onboard).

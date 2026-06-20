@@ -1,8 +1,8 @@
 cos-tools:
   created-by: cos-init
   created: 2026-06-12
-  baseline-commit: 838b2b4
-  last-upgraded: 2026-06-14
+  baseline-commit: c1a2e00
+  last-upgraded: 2026-06-20
 roles:
   plan-sequencer: planner
   code-executor: coder

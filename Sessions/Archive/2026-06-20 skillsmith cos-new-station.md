@@ -3,10 +3,10 @@ type: session
 tags: [session, skillsmith, stations]
 created: 2026-06-20
 created-at: 2026-06-20T15:29:01-07:00
-status: active
+status: done
 host-repo: cos-office
 tmux-session: cos-skillsmith-new-station
-claude-conversation-id: TBD
+claude-conversation-id: 28fa3f06-f16b-4e05-b79b-3eafbdf9b9c9
 started: 2026-06-20T15:29:01-07:00
 ---
 
@@ -28,4 +28,6 @@ Built from `cos-skillsmith/authored-prompts/skill-author.md`, mode create, name 
 
 ## Termination
 
-Filled in when the session ends. Outcome (DONE / FAILED / partial), the skill path, restart-needed note.
+DONE. Authored `Skills/cos-new-station/SKILL.md` (143 lines) on branch `2026-06-20-skillsmith-new-station` (commit `c8840c9`). Passed gate #2: generic/tool-agnostic, faithful to the dogfood (encodes the `--strict-mcp-config` crux, `${VAR}`+`.env` secrets, the `about:blank` bootstrap fix, projects-dir-by-cwd gotcha, idempotent wiring). Merged `--no-ff` to `main` (merge `9f84160`), ran `bootstrap.sh` (wired into `.claude/skills/cos-new-station/`), pushed. Worktree + branch + tmux torn down. Skill loaded without restart.
+
+Next: dogfood `cos-new-station` by scaffolding station #2, tune, then ship the Stations convention to `cos-tools` via `cos-ship-to-toolkit`.

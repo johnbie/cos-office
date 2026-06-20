@@ -14,6 +14,7 @@ Tool: **Chrome DevTools MCP** (`chrome-devtools`), the only server in this stati
 
 The loop, per page:
 
+0. First launch only: Claude opens `about:blank` (`new_page`) to spawn the Chrome window; operator drives it to LinkedIn and logs in (profile persists, so this is one-time).
 1. Operator navigates to a profile or search result (operator action — Claude does not navigate).
 2. `list_pages` → see open tabs; `select_page` → focus the one to read.
 3. `take_snapshot` → read the page as structured text.
@@ -26,7 +27,8 @@ Multiple tabs are fine — Claude reads them one at a time via `select_page` + `
 
 These are not optional. They are what keeps this station on the defensible side of LinkedIn's User Agreement, which prohibits automated data extraction and which has produced both account bans and lawsuits (hiQ; Proxycurl shut down 2025).
 
-- **The operator navigates. Claude reads.** Claude must not use `new_page` or `navigate_page` to open or move through LinkedIn on its own. Reading a page the operator opened is in-bounds; driving the browser to harvest pages is automated scraping.
+- **The operator navigates. Claude reads.** Claude must not use `navigate_page`, or `new_page` to a LinkedIn URL, to open or move through LinkedIn on its own — that is automated scraping. Reading a page the operator opened is in-bounds.
+- **Bootstrap exception.** The MCP only launches Chrome on the first tool call, so Claude *may* `new_page` to `about:blank` once, solely to spawn the browser window. That is not LinkedIn navigation. The operator then drives that window to LinkedIn and logs in. Without this exception the guardrail blocks its own setup (found during the first dogfood).
 - **Human pace, low volume.** No looping through search-result pagination. No bulk runs. If it would look like a bot by cadence or volume, don't.
 - **No fake accounts, ever.** Use the operator's own authenticated session only.
 - **No third-party scraper resale APIs** as a substitute — that path is being litigated out of existence; it is not a safer shortcut.

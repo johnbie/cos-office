@@ -31,4 +31,5 @@ cd "/mnt/d/cos/cos-office/Stations/<Name>" && \
 ## Reference
 
 - [[Lead Research]] — first station: build LinkedIn lead lists with Claude as the thinker, Chrome DevTools MCP as the read path.
+- [[Playwright Smoke]] — throwaway action-station (Playwright MCP) used to dogfood `cos-new-station`.
 - Vault `CLAUDE.md` § Orchestrating other repos, § Launching a sub-session via tmux.

@@ -62,4 +62,4 @@ Each skill under `skills/<name>/` contains:
 ## Reference
 
 - [[cos-office]] — this vault, orchestrated by these skills
--
+- [[Sub-session Ping-back Pattern]] — adoption-candidate orchestration pattern from soci-guild

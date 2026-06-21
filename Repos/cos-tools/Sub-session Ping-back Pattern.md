@@ -41,6 +41,7 @@ If adopted, it graduates as a **toolkit feature**, not a hand-copied vault file:
 
 ## Reference
 
+- [[Multi-Orchestrator Ping-back]] — handbook reference for how the mechanism works (the "wiki page")
 - [[cos-tools]] — the toolkit this would graduate into
 - [[cos-office]] — this vault; current poll-based launch protocol
 - soci-guild — upstream vault where this pattern is in production: `~/soci/soci-guild/roles/guildmaster/CLAUDE.md` (§ "Ping-back inbox"), `soci-gm` function in `~/dotfiles/configs/soci/aliases.sh`

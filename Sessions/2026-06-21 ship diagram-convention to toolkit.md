@@ -40,7 +40,23 @@ Mixed-mechanism ship:
 
 ## Findings
 
-_(pending)_
+**PR #25 opened — https://github.com/johnbie/cos-tools/pull/25** (10 files, +221/−9). Awaiting user merge.
+
+Orchestrator independent verification — all pass:
+- No `/mnt/d/cos/cos-office` or vault-specific absolute paths in the diff (0 matches).
+- `[[Multi-Orchestrator Ping-back]]` dropped from the shipped handbook template; generic Mermaid/Obsidian URLs kept.
+- `cos-init/templates/Handbooks/Diagrams in Plans and Docs.md` — full 173-line handbook, all 7 snippet types, de-hardcoded.
+- `cos-init/templates/Templates/Sub-plan.md` — `## Diagram` section added between `## Tasks` and `## Verification`.
+- `cos-init/SKILL.md` Scaffold step 3 — copy bullet for `templates/Handbooks/`; "Handbooks/ ships empty" claim updated.
+- `cos-init/authored-prompts/claude-md.md` + `agents.md` — diagram specs added.
+- `cos-init/HISTORY.md` — one `## Changed defaults` row; Notes states both the staleness rule and the customization carve-out.
+- `cos-upgrade/SKILL.md` — **both** a Phase-2 detect clause and a 4-step Phase-4 apply (copies handbook from cos-init baseline, surgical CLAUDE.md/agent/Sub-plan edits, localized, commit `cos-upgrade: add diagram convention`).
+- `cos-onboard/SKILL.md` (+ its own `authored-prompts/`) — self-contained Phase-5 step 2b, localized to the vault's real names; threaded into Required-additions and commit-units lists.
+- Refinement (task-local dependency neighborhood) carried through to both cos-upgrade and cos-onboard.
+
+Trivial note (non-blocking): the shipped handbook template keeps a fixed `created-at` timestamp — acceptable for a verbatim-copied static template; it stamps when the convention entered the baseline.
+
+Sub-session `cos-tools` left alive (idle at prompt) pending merge, in case revisions are requested.
 
 ## Reference
 

@@ -33,7 +33,21 @@ Catch any inconsistency or incorrect Mermaid before merge: (1) do the 7 snippet-
 
 ## Findings
 
-_(pending)_
+**VERDICT: PASS-WITH-NITS — zero must-fix.** Independent review session verified every diagram against official mermaid.js.org docs *and* the actual Mermaid jison grammar sources (no `mmdc` installed; doc + grammar verification as instructed).
+
+**Diagrams — all 7 types + the Sub-plan stub: OK.** Reviewer hard-checked the risky cases:
+- `gantt` section title with parentheses `(deferred)` — valid per gantt.jison.
+- `erDiagram` unquoted hyphenated label `composed-of` — valid (role-label token allows `-`).
+- `classDiagram` reversed inheritance `--|>` — valid (relations parse both directions); `Block[]` array type parses (member token permits `[]`, renders as literal text).
+- `flowchart`/`sequenceDiagram`/`stateDiagram-v2`/`gitGraph` — all valid.
+
+**Consistency — none found (clean).** Handbook filename + wikilink identical across all three skills + HISTORY; the 7 types enumerated identically and in order; the task-local-neighborhood refinement consistent in handbook + cos-init/cos-onboard/cos-upgrade; Excalidraw/Canvas-human-only + Charts/Dataview-deferred framing consistent; cos-upgrade has both Phase-2 detect and Phase-4 apply; cos-onboard self-contained; all cross-references resolve; handbook frontmatter well-formed.
+
+**Nice-to-have (cosmetic, no must-fix):**
+1. Handbook template carries a fixed `created`/`created-at` that cos-init copies verbatim → every future vault shows the same date. (Note: the reviewer's `{{date}}` suggestion wouldn't work — the handbook is copied as a finished doc, *not* run through the Templater plugin, so `{{date}}` would land literally. Real options: leave as-is = documents baseline-entry date (defensible), or have cos-init stamp the scaffold date.)
+2. `classDiagram` uses `Block[]` rather than Mermaid's generic idiom `~Block~`. Renders fine; `Block[]` is arguably clearer. Stylistic only.
+
+Recommendation to user: **merge as-is**; both nits are cosmetic and defensible.
 
 ## Reference
 

@@ -3,7 +3,7 @@ type: session
 tags: [session, dogfood, diagrams, planning]
 created: 2026-06-21
 created-at: 2026-06-21T20:05:00-07:00
-status: running
+status: archived
 repo: VAULT
 tmux: cos-dogfood
 conversation-id: 903046f9-bc82-4e41-be21-ceaae1120b6a
@@ -31,7 +31,16 @@ Dog-food the Mermaid diagram convention landed in `12cb8a9` (CLAUDE.md § Docume
 
 ## Findings
 
-_(pending)_
+**Verdict: convention works, surfaced unprompted at every level.** The session was told nothing about diagrams; it produced correct Mermaid `flowchart` DAGs by following the updated `CLAUDE.md` / `planner.md` / Sub-plan template.
+
+- **Sub-plan (template path):** ✓ task-dependency flowchart present and correct — a real DAG (`T1→T2→{T3,T4}, T3→T4`), not the template placeholder.
+- **Main Plan (no-template path):** ✓ the session applied the CLAUDE.md § Documentation conventions rule even though main plans follow no template — produced a module-dependency flowchart with distinct node names (`P/R/F/W`).
+- **Tasks (planner subagent path):** ✓ diagrams in 2 of 4 tasks — `01-002 Link Resolver` and `01-004 CLI Skill Wrapper`, the two convergence nodes with multiple edges. The planner *skipped* `01-001 Wikilink Parser` (no deps) and `01-003 Report Formatter` (single linear dep). That discretion matches the convention's "skip when linear / a sentence already conveys it" — not a miss.
+- All diagrams accurately mirror `depends-on:`.
+
+**Refinement candidate (non-blocking):** task files embed the *whole* sub-plan DAG rather than a task-local neighborhood, so the identical graph repeats across sub-plan + tasks. Worth a one-line note in [[Diagrams in Plans and Docs]] — "in a task, show the task's local dependency neighborhood, not the entire sub-plan graph" — to fold into the Phase 2 ship.
+
+Cleanup: throwaway `Projects/Pending/Diagram Dogfood/` removed (was uncommitted), `cos-dogfood` tmux session killed.
 
 ## Reference
 

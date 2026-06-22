@@ -50,6 +50,8 @@ flowchart LR
 ```
 ````
 
+**Scope the graph to the document.** A *sub-plan* shows the whole sub-plan's task DAG. A *task file* shows only that task's local dependency neighborhood — the task plus its direct upstream/downstream — not the entire sub-plan graph repeated. Repeating the identical full DAG across the sub-plan and every task is noise; the reader of a task wants to see what it waits on and what waits on it.
+
 ### 2. Orchestrator ↔ sub-session — `sequenceDiagram`
 
 For any doc describing the CoS launch/drive/verify loop. The actors are the orchestrator, tmux, and the sub-session.

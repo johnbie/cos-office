@@ -3,7 +3,7 @@ type: session
 tags: [session, station, lead-research, dogfood]
 created: 2026-06-20
 created-at: 2026-06-20T00:00:00-07:00
-status: verified
+status: archived
 station: Lead Research
 tmux: station-lead-research
 conversation-id: bfd4f668-215e-4dff-acc8-ae9eb13c9cf4

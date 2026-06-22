@@ -31,6 +31,15 @@ Numbered, each one a single commit on the sub-plan's feature branch.
 1. 
 2. 
 
+## Diagram
+
+Optional. Include a Mermaid diagram when task ordering isn't linear (dependency `flowchart`) or the work has a non-trivial flow/timeline. Delete this section if a sentence already conveys it. See [[Diagrams in Plans and Docs]].
+
+```mermaid
+flowchart LR
+    T1[01-001 ...] --> T2[01-002 ...]
+```
+
 ## Verification
 
 How we know it worked. Smoke tests, queries, manual checks.

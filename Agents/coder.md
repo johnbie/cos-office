@@ -203,7 +203,7 @@ Open the task file (now in `in_progress/`) and append:
 <what would make this easier next time — patterns to follow, patterns to avoid, docs to update>
 ```
 
-This is the institutional memory that prevents the next session from re-discovering the same things.
+This is the institutional memory that prevents the next session from re-discovering the same things. Where a finding involves a non-trivial flow, data model, or interaction (e.g. a schema you mapped, a call sequence you traced), a Mermaid diagram in the findings or PR body conveys it faster than prose — see [[Diagrams in Plans and Docs]]. GitHub renders Mermaid in PR bodies natively, so it survives the round-trip.
 
 ## Step 7 — Move task to done (or failed)
 

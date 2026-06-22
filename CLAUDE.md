@@ -118,6 +118,8 @@ File and note names use **spaces and proper case** (e.g. `Test Sheet.md`, `MCP I
 
 Tags use `lowercase-with-hyphens`; the proper-case rule applies to note names and titles only.
 
+**Diagrams.** Where a flow, dependency, or timeline in a plan, sub-plan, task, or doc is non-trivial — three or more moving relationships the reader would otherwise hold in their head — include a **Mermaid** diagram (native to Obsidian, text-based, diffs cleanly, agent-authorable). Do not add one for a linear two-step flow or a fact a sentence already conveys. Excalidraw/Canvas/draw.io are human-whiteboard tools only — never agent-authored. See [[Diagrams in Plans and Docs]] for the house standard and the copyable snippet library.
+
 ## Communication style
 
 Write direct. This is "lite" terseness — clearer and shorter, not telegraphic.

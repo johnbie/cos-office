@@ -72,7 +72,7 @@ What the task produces. For code tasks: the file(s) changed, the function or cla
 
 ### How
 
-Step-by-step implementation guidance. For code: starting point, approach, constraints. For vault docs: template to use, sections to fill, sources to draw from. Include any known gotchas from the plan.
+Step-by-step implementation guidance. For code: starting point, approach, constraints. For vault docs: template to use, sections to fill, sources to draw from. Include any known gotchas from the plan. Where the task's ordering, dependencies, or flow is non-trivial, embed a Mermaid diagram (typically a dependency `flowchart` mirroring `depends-on:`) — see [[Diagrams in Plans and Docs]] for the house standard and copyable snippets. Don't diagram a linear two-step task.
 
 ### Acceptance
 

@@ -75,6 +75,8 @@ All vault documents follow this structure:
 
 Post-mortems add a **`## Corrective actions`** section between `## How` and `## Reference` — a bulleted list of specific, actionable changes.
 
+Where a document describes a non-trivial flow, dependency, interaction, lifecycle, or data model, embed a Mermaid diagram (native, text-based) rather than spelling it out in prose alone — e.g. a `sequenceDiagram` for an orchestrator↔sub-session handoff, a `stateDiagram-v2` for a lifecycle. See [[Diagrams in Plans and Docs]] for the snippet library. Skip the diagram when prose already conveys it in a sentence; don't use Excalidraw/Canvas.
+
 ## Step 1 — Read the task
 
 Read the task file in full. Note:

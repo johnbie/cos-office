@@ -3,7 +3,7 @@ type: session
 tags: [session, ship-to-toolkit, diagrams, cos-tools]
 created: 2026-06-21
 created-at: 2026-06-21T20:35:00-07:00
-status: running
+status: archived
 repo: TOOLS
 host-repo: cos-tools
 tmux: cos-tools
@@ -57,6 +57,10 @@ Orchestrator independent verification — all pass:
 Trivial note (non-blocking): the shipped handbook template keeps a fixed `created-at` timestamp — acceptable for a verbatim-copied static template; it stamps when the convention entered the baseline.
 
 Sub-session `cos-tools` left alive (idle at prompt) pending merge, in case revisions are requested.
+
+## Termination
+
+PR #25 reviewed (independent session, PASS-WITH-NITS, zero must-fix — see [[2026-06-21 review diagram-convention PR]]) and **merged** by the user as-is, squash `3309c54` on `cos-tools` `main`; branch `2026-06-21-diagram-convention` deleted. The diagram convention is now in the toolkit baseline: `cos-init` scaffolds it, `cos-upgrade` migrates to it, `cos-onboard` installs it self-contained. `cos-tools` tmux session killed. Manifest stamp unchanged — this ship is docs + a static template + skill prose, not a folder-map/role change.
 
 ## Reference
 

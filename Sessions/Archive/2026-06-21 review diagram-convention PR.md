@@ -3,7 +3,7 @@ type: session
 tags: [session, review, diagrams, cos-tools]
 created: 2026-06-21
 created-at: 2026-06-21T21:05:00-07:00
-status: running
+status: archived
 repo: TOOLS
 host-repo: cos-tools
 tmux: cos-review
@@ -48,6 +48,10 @@ Catch any inconsistency or incorrect Mermaid before merge: (1) do the 7 snippet-
 2. `classDiagram` uses `Block[]` rather than Mermaid's generic idiom `~Block~`. Renders fine; `Block[]` is arguably clearer. Stylistic only.
 
 Recommendation to user: **merge as-is**; both nits are cosmetic and defensible.
+
+## Termination
+
+Review delivered (PASS-WITH-NITS). User accepted the recommendation and merged PR #25 as-is (squash `3309c54`). Both cosmetic nits left in place by decision. `cos-review` tmux session killed.
 
 ## Reference
 

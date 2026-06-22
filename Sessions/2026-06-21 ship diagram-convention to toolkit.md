@@ -7,7 +7,7 @@ status: running
 repo: TOOLS
 host-repo: cos-tools
 tmux: cos-tools
-conversation-id: 
+conversation-id: 8ee7785d-2cf6-4960-8b0d-feaa2fe85048
 ---
 
 # 2026-06-21 ship diagram-convention to toolkit

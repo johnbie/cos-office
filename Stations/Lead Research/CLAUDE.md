@@ -44,6 +44,6 @@ A lead list (Markdown table or CSV as asked): name, title, company, location, pr
 Chrome must be installed in WSL and signed into LinkedIn (persistent profile) before the read loop works. Launch this station with:
 
 ```sh
-cd "/mnt/d/cos/cos-office/Stations/Lead Research" && \
+cd "$HOME/cos/cos-office/Stations/Lead Research" && \
   claude --mcp-config ./mcp.json --strict-mcp-config
 ```

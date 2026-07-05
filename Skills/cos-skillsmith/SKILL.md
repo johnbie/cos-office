@@ -29,7 +29,7 @@ Offer once, concretely ("That tmux-in-worktree recovery we just did is systemati
 Before asking anything:
 
 1. **Confirm cwd is a CoS vault** — `CLAUDE.md` at root and a `Skills/` folder. Missing → stop and say so.
-2. **Confirm git state** — `cd /mnt/d/cos/cos-office && git status`. A dirty tree does **not** block (the worktree is isolated and the final merge stages specific paths), but note any uncommitted changes so they aren't mentally attributed to this flow. Confirm `main` is current: `git fetch origin && git status -sb`. If `main` is behind, `git pull --ff-only` before proceeding; fail closed if that fails.
+2. **Confirm git state** — `cd ~/cos/cos-office && git status`. A dirty tree does **not** block (the worktree is isolated and the final merge stages specific paths), but note any uncommitted changes so they aren't mentally attributed to this flow. Confirm `main` is current: `git fetch origin && git status -sb`. If `main` is behind, `git pull --ff-only` before proceeding; fail closed if that fails.
 3. **Confirm tooling** — `git`, `tmux`, `claude` available. If unsure, suggest the user run `/cos-doctor`.
 
 ## Step 1 — Mode and the Q&A draft gate (gate #1)
@@ -65,7 +65,7 @@ Create `Sessions/<YYYY-MM-DD> skillsmith <name>.md` from `Templates/Session Reco
 Commit the record to vault `main` immediately:
 
 ```sh
-cd /mnt/d/cos/cos-office && git add "Sessions/<YYYY-MM-DD> skillsmith <name>.md" \
+cd ~/cos/cos-office && git add "Sessions/<YYYY-MM-DD> skillsmith <name>.md" \
   && git commit -m "session: skillsmith <name>" && git push
 ```
 
@@ -74,7 +74,7 @@ cd /mnt/d/cos/cos-office && git add "Sessions/<YYYY-MM-DD> skillsmith <name>.md"
 The authoring session works in its own worktree so it never touches the orchestrator's tree. Branch name follows the vault convention `YYYY-MM-DD-<slug>`:
 
 ```sh
-cd /mnt/d/cos/cos-office \
+cd ~/cos/cos-office \
   && git worktree add "../cos-office-skillsmith-<slug>" -b "<YYYY-MM-DD>-skillsmith-<slug>"
 ```
 
@@ -87,7 +87,7 @@ Follow § Launching a sub-session via tmux in `CLAUDE.md`. Naming: `cos-skillsmi
 ```sh
 tmux new-session -d -s cos-skillsmith-<slug>
 tmux send-keys -t cos-skillsmith-<slug> \
-  'cd /mnt/d/cos/cos-office-skillsmith-<slug> && claude --dangerously-skip-permissions' Enter
+  'cd ~/cos/cos-office-skillsmith-<slug> && claude --dangerously-skip-permissions' Enter
 ```
 
 Build the bootstrap prompt from this skill's `authored-prompts/skill-author.md`, filling the placeholders (mode, name, description, source files, sibling flag). Write it to `/tmp/cos-skillsmith-<slug>.txt`, then:
@@ -119,7 +119,7 @@ When the sub-session reports done, **verify before landing**:
 Then merge to `main` (direct, no PR), re-wire, and push:
 
 ```sh
-cd /mnt/d/cos/cos-office \
+cd ~/cos/cos-office \
   && git merge --no-ff "<YYYY-MM-DD>-skillsmith-<slug>" -m "skill: <create|revise> cos <name>" \
   && bash bootstrap.sh \
   && git push
@@ -130,7 +130,7 @@ cd /mnt/d/cos/cos-office \
 ## Step 7 — Tear down and archive
 
 ```sh
-cd /mnt/d/cos/cos-office \
+cd ~/cos/cos-office \
   && git worktree remove "../cos-office-skillsmith-<slug>" \
   && git branch -d "<YYYY-MM-DD>-skillsmith-<slug>" \
   && tmux kill-session -t cos-skillsmith-<slug>

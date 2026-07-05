@@ -17,7 +17,7 @@ Your job is to pick up `VAULT`-tagged tasks from the queue and produce vault doc
 Scan for VAULT-tagged tasks that are ready to start:
 
 ```sh
-grep -rl "^repo: VAULT" /mnt/d/cos/cos-office/Projects/Pending/*/Tasks/todo/ 2>/dev/null
+grep -rl "^repo: VAULT" Projects/Pending/*/Tasks/todo/ 2>/dev/null
 ```
 
 For each candidate:
@@ -89,7 +89,7 @@ Read the task file in full. Note:
 Before writing, scan for related notes to seed the `## Reference` section and avoid duplicating context that already exists elsewhere:
 
 ```sh
-grep -rl "<relevant keyword>" /mnt/d/cos/cos-office/ --include="*.md" | grep -v ".obsidian"
+grep -rl "<relevant keyword>" ./ --include="*.md" | grep -v ".obsidian"
 ```
 
 Two or three minutes of scanning is enough. You are looking for existing context to link, not auditing the vault.

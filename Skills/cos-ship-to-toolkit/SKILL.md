@@ -29,7 +29,7 @@ Do **not** invoke for:
 Before launching anything, classify the proven artifact. Its type picks how it ships, and that choice threads through every later step:
 
 - **STATIC TEMPLATE** — a *fixed* artifact copied verbatim into every vault: a skill (`cos-skillsmith`), a config file (`.obsidian/appearance.json`), a hook (`rewire-claude-dir.sh`). It ships as a file under `cos-init/templates/<dest>/`, copied by a bullet in cos-init's Scaffold step 3.
-  - **DE-HARDCODE it.** The vault copy carries vault-specific absolute paths (e.g. `/mnt/d/cos/cos-office`). Replace every one with a placeholder (`<vault root>`, a relative path, or a documented token) so the template works in any vault. This is the single most error-prone part — a hardcoded `/mnt/d/cos/cos-office` shipped to a stranger's vault is a silent bug.
+  - **DE-HARDCODE it.** The vault copy carries vault-specific absolute paths (e.g. `~/cos/cos-office`, or a stale `/mnt/d/cos/cos-office` from another machine). Replace every one with a placeholder (`<vault root>`, a relative path, or a documented token) so the template works in any vault. This is the single most error-prone part — a hardcoded machine prefix shipped to a stranger's vault is a silent bug.
 - **AUTHORED / CONTEXTUAL** — an artifact that *varies per vault*: a CLAUDE.md section, an agent role, anything the per-vault author must rewrite to fit. It does **not** ship as a verbatim file. It ships as **spec** added to the relevant `cos-init/authored-prompts/*.md` (e.g. `authored-prompts/claude-md.md` for a CLAUDE.md section), which the per-vault author follows.
 
 Many changes are mixed (a static skill template *and* an authored CLAUDE.md section documenting it — that's exactly what `cos-skillsmith` was). Handle each part by its own type.
@@ -41,7 +41,7 @@ Many changes are mixed (a static skill template *and* an authored CLAUDE.md sect
 3. **Pre-flight `cos-tools` from latest `origin/main`** (§ Launching a sub-session — use the `cd … && git` form, not `git -C`):
 
    ```sh
-   cd /mnt/d/cos/cos-tools && git fetch origin && git checkout main && git pull --ff-only
+   cd ~/cos/cos-tools && git fetch origin && git checkout main && git pull --ff-only
    ```
 
    **Fail closed** if `pull --ff-only` fails — do not proceed on a diverged local `main`. Stale `main` is the most common coordination failure.
@@ -60,7 +60,7 @@ Create `Sessions/<YYYY-MM-DD> ship <slug> to toolkit.md` from `Templates/Session
 Commit it to vault `main` and push:
 
 ```sh
-cd /mnt/d/cos/cos-office && git add "Sessions/<YYYY-MM-DD> ship <slug> to toolkit.md" \
+cd ~/cos/cos-office && git add "Sessions/<YYYY-MM-DD> ship <slug> to toolkit.md" \
   && git commit -m "session: ship <slug> to toolkit" && git push
 ```
 
@@ -111,7 +111,7 @@ Add the delta to cos-upgrade in **two** explicit places (do not rely on the HIST
 
 Drive the sub-session through this checklist (the orchestrator owns the interaction; never hand the turn to the user in tmux):
 
-- [ ] **No hardcoded vault paths** remain in any shipped template — grep the diff for `/mnt/d/cos/cos-office` (and any other vault-specific absolute path).
+- [ ] **No hardcoded vault paths** remain in any shipped template — grep the diff for machine prefixes (`/mnt/`, `/Users/`, `/home/`, `~/cos`) and any other vault-specific absolute path.
 - [ ] Every **"ships with only…"-type claim** the change invalidated is updated, in both cos-init `SKILL.md` and the authored CLAUDE.md text.
 - [ ] **HISTORY row** matches the table format and its Notes column states *both* the staleness rule and the customization carve-out.
 - [ ] cos-upgrade has **both** a Phase-2 detect clause **and** a Phase-4 apply step (not HISTORY-only).
@@ -123,7 +123,7 @@ Drive the sub-session through this checklist (the orchestrator owns the interact
 Commit in **logical units — typically one commit per skill touched** (cos-init template+step, cos-init HISTORY, cos-onboard, cos-upgrade). Push the feature branch. Open **one** PR:
 
 ```sh
-cd /mnt/d/cos/cos-tools && gh pr create --body-file /tmp/cos-ship-<slug>-pr.md
+cd ~/cos/cos-tools && gh pr create --body-file /tmp/cos-ship-<slug>-pr.md
 ```
 
 The PR body **documents every command run** (§ Development flow) — discovery, the edits grouped by skill, and the verification steps — so a reviewer can reproduce the session from the body alone. The orchestrator then **verifies the PR**; the **user merges** (sibling merges are the user's call).
@@ -135,7 +135,7 @@ After the user merges, update the office vault's manifest stamp if appropriate (
 - **Stacked PRs — the base-deletion trap.** If you ship several changes as stacked PRs (child branch based on a parent branch), **merge the CHILD first**, or merge the base **without `--delete-branch`**. GitHub auto-retargets a stacked child to `main` only on the base's **merge**, *not* on its **deletion** — deleting a base branch **closes** its stacked child, and a closed PR with a deleted base **cannot be reopened or retargeted**. Recovery: `git rebase --onto main <old-base> <survivor-branch>` (replays only the survivor's own commits; resolve conflicts to keep both sides), then open a fresh PR superseding the closed one. Prefer not stacking at all — one PR per ship is the default this skill targets.
 - **Edited some skills but not all.** The three scaffold skills are coupled; a delta added to cos-init but not cos-upgrade ships a default new vaults get but existing vaults can never migrate to. The Step 7 checklist is the guard — run it fully.
 - **HISTORY row without apply logic.** The row is attribution only. Without the Phase-2/Phase-4 clauses the delta is detected but never applied. Always add both.
-- **Hardcoded vault path shipped in a template.** A `/mnt/d/cos/cos-office` (or any vault-specific path) that survives into `cos-init/templates/` is a silent bug in every vault scaffolded after. De-hardcode at Step 3, verify at Step 7.
+- **Hardcoded vault path shipped in a template.** A `~/cos/cos-office` or `/mnt/d/cos/cos-office` (or any vault-specific path) that survives into `cos-init/templates/` is a silent bug in every vault scaffolded after. De-hardcode at Step 3, verify at Step 7.
 - **`cos-tools` `main` diverged at pre-flight.** Fail closed; do not branch off a stale `main`. Resolve the divergence first.
 - **Change not actually proven.** If it's only on a branch or uncommitted in the office vault, it hasn't earned a ship. Stop and surface it.
 

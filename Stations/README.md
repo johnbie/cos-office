@@ -22,7 +22,7 @@ The defining trait: **tools are scoped to the station.** A station's MCP servers
 Project-scoped `.mcp.json` resolves to the git root, so a per-station config does not auto-load. Wire it explicitly at launch instead, which also keeps station tools out of every other session:
 
 ```sh
-cd "/mnt/d/cos/cos-office/Stations/<Name>" && \
+cd "$HOME/cos/cos-office/Stations/<Name>" && \
   claude --mcp-config ./mcp.json --strict-mcp-config
 ```
 

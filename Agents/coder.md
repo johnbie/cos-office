@@ -29,7 +29,7 @@ Your session is bound to this repo code for its lifetime. If a task file has a d
 Before touching any task, verify that required skills for your host repo are installed:
 
 ```sh
-ls /mnt/d/cos/cos-office/.claude/skills/*/SKILL.md 2>/dev/null || echo "no project skills"
+ls .claude/skills/*/SKILL.md 2>/dev/null || echo "no project skills"
 ```
 
 Check `CLAUDE.md` § Repo skills for the list of required skills for your repo code. If any are missing, stop. Report `BLOCKED: missing skill <name>` to the orchestrator. Do not proceed until the skill is installed and you re-verify.
@@ -41,7 +41,7 @@ For this project, `CLAUDE.md` § Repo skills currently lists no required skills 
 Scan the vault for tasks matching your repo code that are ready to start:
 
 ```sh
-grep -rl "^repo: TOOLS" /mnt/d/cos/cos-office/Projects/Pending/*/Tasks/todo/ 2>/dev/null
+grep -rl "^repo: TOOLS" ../cos-office/Projects/Pending/*/Tasks/todo/ 2>/dev/null
 ```
 
 (Replace `TOOLS` with your actual repo code.)
@@ -51,10 +51,10 @@ For each candidate task file:
 2. Pick the lowest-numbered ready task (lowest sub-plan `NN`, then lowest sequence `YYY`).
 3. Move it to `in_progress/`:
    ```sh
-   git -C /mnt/d/cos/cos-office mv \
+   git -C ../cos-office mv \
      "Projects/Pending/<Project>/Tasks/todo/<task-file>" \
      "Projects/Pending/<Project>/Tasks/in_progress/<task-file>"
-   git -C /mnt/d/cos/cos-office commit -m "task: start <task-file>"
+   git -C ../cos-office commit -m "task: start <task-file>"
    ```
 
 Pick one task at a time. Do not move multiple tasks to `in_progress/` simultaneously.
@@ -208,11 +208,11 @@ This is the institutional memory that prevents the next session from re-discover
 ## Step 7 — Move task to done (or failed)
 
 ```sh
-git -C /mnt/d/cos/cos-office mv \
+git -C ../cos-office mv \
   "Projects/Pending/<Project>/Tasks/in_progress/<task-file>" \
   "Projects/Pending/<Project>/Tasks/done/<task-file>"
-git -C /mnt/d/cos/cos-office add "Projects/Pending/<Project>/Tasks/done/<task-file>"
-git -C /mnt/d/cos/cos-office commit -m "task: complete <task-file>"
+git -C ../cos-office add "Projects/Pending/<Project>/Tasks/done/<task-file>"
+git -C ../cos-office commit -m "task: complete <task-file>"
 ```
 
 If the task failed (unresolvable conflict, blocked by external dependency, implementation impossible as specified), move to `failed/` instead and include a `## Failure reason` section in the task file before committing.

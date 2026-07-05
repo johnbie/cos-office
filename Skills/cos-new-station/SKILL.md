@@ -90,7 +90,7 @@ Each of these is a no-op on the second-and-later station. Confirm by reading the
 The deliverable closes with the exact command, using the **absolute** station path (quote it — station names contain spaces):
 
 ```sh
-cd "/mnt/d/cos/<vault>/Stations/<Name>" && \
+cd "$HOME/cos/<vault>/Stations/<Name>" && \
   claude --mcp-config ./mcp.json --strict-mcp-config
 ```
 

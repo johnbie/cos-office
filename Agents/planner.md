@@ -108,7 +108,7 @@ Exclude:
 2. Read `Main Plan.md` and all files under `Sub-plans/` (if present).
 3. Check git history for already-done work:
    ```sh
-   git -C /mnt/d/cos/cos-tools log --oneline -20
+   git -C ../cos-tools log --oneline -20
    ```
    Do not create tasks for work that git history shows is already merged.
 4. For each planned unit of work, determine the repo code (from `CLAUDE.md` § Repo codes).

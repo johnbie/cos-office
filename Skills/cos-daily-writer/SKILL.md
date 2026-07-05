@@ -21,7 +21,7 @@ When the user or orchestrator wants today's work captured:
 6. **Commit direct to `main` and push** — per dev-flow, the vault takes daily updates straight to `main`, no PR:
 
    ```sh
-   cd /mnt/d/cos/cos-office \
+   cd ~/cos/cos-office \
      && git add "Calendar/Daily/$day.md" \
      && git commit -m "daily $day: <short note>" \
      && git push

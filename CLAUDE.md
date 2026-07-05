@@ -97,7 +97,7 @@ At the end of each cycle, prompt the user: "It's Sunday — want me to draft thi
 These rules apply every time you touch the vault from Bash. Internalize them — they exist because quiet failures here lose work.
 
 - **Prefer Edit / Read / Write for single-file work.** JSON params, no shell-quoting hazards. Use Bash only for bulk operations that span multiple files.
-- **`bash` cwd does not persist between Bash tool calls.** Use absolute paths from the vault root (`/mnt/d/cos/cos-office/...`), or `&&`-chain everything in one call. Never assume a prior `cd` carried over.
+- **`bash` cwd does not persist between Bash tool calls.** Anchor paths at the vault root (the session's cwd) — `Sessions/...`, `Projects/...` — or `&&`-chain everything in one call; never assume a prior `cd` carried over. Reach siblings relative to the vault (`../cos-tools`). **Never bake a machine-specific absolute prefix (`/mnt/d/...`, `/Users/<name>/...`) into a durable file** — that's how the vault broke when it moved machines. Where a fresh shell genuinely needs an absolute anchor (tmux launch lines), use `~`/`$HOME` and keep the parent-folder fact in § Repo codes.
 - **Quote every path; double-quote every variable.** Note names use spaces and proper case; unquoted paths split on whitespace.
 - **Globs over hand-typed filename lists.** `Sessions/*.md` expands cleanly; a hand-typed list is one filename typo away from a silent miss.
 - **`find` + `xargs` must use `-print0` / `-0`** when filenames may contain spaces (they do).
@@ -167,9 +167,9 @@ Once a sub-session is running, all communication goes through `tmux send-keys` o
 Full protocol (see also [[Sub-session Launch]] in Handbooks/ when it exists):
 
 1. Write the session record first: `Sessions/<YYYY-MM-DD short-description>.md`. Do not start the sub-session until the record exists — the record is how you track and re-adopt it.
-2. Pre-flight the target repo. **Use the `cd … && git` form, not `git -C <path>`** — `git -C` fails in this WSL setup; chain in one call since `bash` cwd does not persist between Bash tool calls:
+2. Pre-flight the target repo. Chain in one call since `bash` cwd does not persist between Bash tool calls (`cd … && git` and `git -C <path>` are both fine here — the old WSL `git -C` failure no longer applies on this machine):
    ```sh
-   cd /mnt/d/cos/cos-tools && git fetch origin && git checkout main && git pull --ff-only
+   cd ~/cos/cos-tools && git fetch origin && git checkout main && git pull --ff-only
    ```
    Fail closed if `pull --ff-only` fails — do not proceed with a diverged local `main`.
 3. Start the tmux session:
@@ -179,7 +179,7 @@ Full protocol (see also [[Sub-session Launch]] in Handbooks/ when it exists):
    Naming convention: `cos-<repo>` (e.g. `cos-tools`).
 4. Launch Claude in the session:
    ```sh
-   tmux send-keys -t cos-tools 'cd /mnt/d/cos/cos-tools && claude --dangerously-skip-permissions' Enter
+   tmux send-keys -t cos-tools 'cd ~/cos/cos-tools && claude --dangerously-skip-permissions' Enter
    ```
 5. Write the bootstrap prompt to a temp file. Paste it:
    ```sh
@@ -224,13 +224,15 @@ The vault is meant to get more capable over time, not just accumulate notes. Whe
 
 Short codes used in task filenames (`<CODE> <NN>-<YYY> <Slug>.md`) and in agent role files.
 
+Siblings live beside the vault; **on this machine the parent folder is `~/cos`** — if the vault moves machines, this line and the table below are the one place to update. Everywhere else, refer to siblings relative to the vault (`../cos-tools`).
+
 | Code | Target |
 |---|---|
 | `VAULT` | This vault (`cos-office`) — docs, handoffs, session records, decisions |
-| `TOOLS` | `cos-tools` (`/mnt/d/cos/cos-tools`) — the CoS skills toolkit |
-| `SKILLS` | `skills` (`/mnt/d/cos/skills`) — public, agent-agnostic Agent Skills collection |
-| `COURT` | `the-iron-court` (`/mnt/d/cos/the-iron-court`) — writing: a guide/book on building an AI orchestration harness |
-| `SITE` | `jangwonlee` (`/mnt/d/cos/jangwonlee`) — code: the Jangwon Lee personal website (Next.js + Payload + Stripe) at jangwonlee.ca |
+| `TOOLS` | `cos-tools` (`~/cos/cos-tools`) — the CoS skills toolkit |
+| `SKILLS` | `skills` (`~/cos/skills`) — public, agent-agnostic Agent Skills collection |
+| `COURT` | `the-iron-court` (`~/cos/the-iron-court`) — writing: a guide/book on building an AI orchestration harness |
+| `SITE` | `jangwonlee` (`~/cos/jangwonlee`) — code: the Jangwon Lee personal website (Next.js + Payload + Stripe) at jangwonlee.ca |
 
 ## Repo skills
 

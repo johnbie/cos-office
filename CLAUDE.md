@@ -97,7 +97,7 @@ At the end of each cycle, prompt the user: "It's Sunday — want me to draft thi
 These rules apply every time you touch the vault from Bash. Internalize them — they exist because quiet failures here lose work.
 
 - **Prefer Edit / Read / Write for single-file work.** JSON params, no shell-quoting hazards. Use Bash only for bulk operations that span multiple files.
-- **`bash` cwd does not persist between Bash tool calls.** Anchor paths at the vault root (the session's cwd) — `Sessions/...`, `Projects/...` — or `&&`-chain everything in one call; never assume a prior `cd` carried over. Reach siblings relative to the vault (`../cos-tools`). **Never bake a machine-specific absolute prefix (`/mnt/d/...`, `/Users/<name>/...`) into a durable file** — that's how the vault broke when it moved machines. Where a fresh shell genuinely needs an absolute anchor (tmux launch lines), use `~`/`$HOME` and keep the parent-folder fact in § Repo codes.
+- **`bash` cwd does not persist between Bash tool calls.** Anchor paths at the vault root (the session cwd) or `&&`-chain in one call. Siblings: relative (`../cos-tools`). **Never bake a machine prefix (`/mnt/d/...`, `/Users/<name>/...`) into a durable file** — that's how the vault broke moving machines. Fresh-shell absolute anchors (tmux launch lines): `~`/`$HOME`, parent folder stated once in § Repo codes.
 - **Quote every path; double-quote every variable.** Note names use spaces and proper case; unquoted paths split on whitespace.
 - **Globs over hand-typed filename lists.** `Sessions/*.md` expands cleanly; a hand-typed list is one filename typo away from a silent miss.
 - **`find` + `xargs` must use `-print0` / `-0`** when filenames may contain spaces (they do).

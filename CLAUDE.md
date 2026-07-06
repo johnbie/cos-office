@@ -179,8 +179,9 @@ Full protocol (see also [[Sub-session Launch]] in Handbooks/ when it exists):
    Naming convention: `cos-<repo>` (e.g. `cos-tools`).
 4. Launch Claude in the session:
    ```sh
-   tmux send-keys -t cos-tools 'cd ~/cos/cos-tools && claude --dangerously-skip-permissions' Enter
+   tmux send-keys -t cos-tools 'cd ~/cos/cos-tools && claude --model sonnet --dangerously-skip-permissions' Enter
    ```
+   Sub-sessions run `--model sonnet` (cheapest capable tier for vault/tooling work — mirrors soci-guild model tiering). Bare `claude` inherits the user default (Fable 5): orchestrator only.
 5. Write the bootstrap prompt to a temp file. Paste it:
    ```sh
    tmux load-buffer /tmp/cos-bootstrap.txt

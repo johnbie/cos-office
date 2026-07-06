@@ -87,7 +87,7 @@ Follow § Launching a sub-session via tmux in `CLAUDE.md`. Naming: `cos-skillsmi
 ```sh
 tmux new-session -d -s cos-skillsmith-<slug>
 tmux send-keys -t cos-skillsmith-<slug> \
-  'cd ~/cos/cos-office-skillsmith-<slug> && claude --dangerously-skip-permissions' Enter
+  'cd ~/cos/cos-office-skillsmith-<slug> && claude --model sonnet --dangerously-skip-permissions' Enter
 ```
 
 Build the bootstrap prompt from this skill's `authored-prompts/skill-author.md`, filling the placeholders (mode, name, description, source files, sibling flag). Write it to `/tmp/cos-skillsmith-<slug>.txt`, then:

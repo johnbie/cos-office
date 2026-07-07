@@ -60,6 +60,44 @@ Three things surfaced, each with a different role:
 
 **Model-size sweet spots:** interactive/private → a ~35B MoE (Qwen 3.6 or Ornith) locally; fast concurrent sessions → a 7–9B; flagship coding that rivals Opus → a 397B/72B-class model on a remote GPU box.
 
+## What the dense-vs-MoE choice is (across families)
+
+Three families now each offer the *same* two-way choice — a fast MoE with a small active-parameter count, and a slower dense model at the same-ish total size. **Do not compare by the parameter number** — MoE total-params inflate it. Compare architecture:
+
+| Family | MoE (fast, ~small active) | Dense (max quality, slower) |
+|---|---|---|
+| Gemma 4 | **26B-A4B** (25.2B total, ~3.8B active) | **31B** (family flagship/ceiling) |
+| Qwen 3.6 | **35B-A3B** (~3B active) | **27B** |
+| Ornith 1.0 | **35B MoE** | 9B / 31B dense |
+
+Note the naming flip: in Gemma 4 the *smaller* number (26B) is the MoE; in Qwen 3.6 the *larger* (35B) is. The MoE typically holds ~97% of the dense sibling's quality (2–4 points behind) at **2–2.5× the speed** — because only the active slice computes per token. On bandwidth-limited hardware **default to the MoE**; reach for dense only when max single-response quality matters and fast memory holds it. Tool-use note for Hermes: Qwen 3.6 and Ornith have native tool-calling; Gemma 3 was weak at agentic tool-use (no native FC tokens, ~6.6% τ2-bench), **Gemma 4 added native function-calling** and closed much of that gap.
+
+The six local pairs in play: Gemma 4 12B / 26B-A4B / 31B, Qwen 3.6 27B / 35B-A3B, Ornith 1.0 9B / 35B. (Qwen 3.6 has no sub-12B variant yet — for a small Qwen drop to Qwen3.5-9B or the battle-tested Qwen2.5-Coder-7B; both are fine *assistants* but shaky as autonomous *agents*, the same size-reliability wall that makes Ornith 9B "not transfer.")
+
+## What each memory tier runs (agent context = 64K)
+
+For an agent harness like Hermes, budget a **64K context** (its hard floor) — so the KV cache (~3–5 GB quantized) rides on top of the weights, and that is what pushes a model down a tier. **Unified memory holds one 27–35B-class model resident at a time** until 64GB; a second model needs JIT swap (LM Studio unload/reload, few-second penalty) or the headroom below.
+
+| Unified RAM | Usable | What fits @64K | Notes |
+|---|---|---|---|
+| **24 GB** | ~16–18 GB | one **small** model only — Gemma 12B, Qwen3.5-9B, Qwen2.5-Coder-7B | no 27–35B fits with 64K |
+| **32 GB** | ~22–24 GB | one **MoE** — Qwen 35B-A3B, Gemma 26B-A4B, Ornith 35B | **base chip (~120–153 GB/s) → MoE only; dense too slow (~5–6 tok/s)** |
+| **48 GB** | ~36 GB | one big MoE **+** Docker *or* +12B; dense now usable (~11 tok/s) | M4 Pro reference; MoE ~50 tok/s |
+| **64 GB** | ~48–54 GB | **two big MoE hot** (coder+assistant), *or* Qwen3-Coder-Next 80B/3B, *or* 70B dense (slow on Pro) | first tier for two-model concurrency |
+| **128 GB** | ~96 GB | 70–80B comfortable; DeepSeek V4 Flash 284B/13B a stretch; two big + Docker | Max-tier |
+| **256–512 GB** | — | 397B-class flagships (~200 GB @Q4) | Mac Studio Ultra, or remote GPU |
+
+**Non-unified (discrete GPU) changes the math:** two pools with a 5–20× speed cliff. **VRAM is the budget that matters** (fast, small); system RAM is huge but GPU-reachable only at CPU memory-bandwidth (~50–90 GB/s). Rule: *what fits in VRAM runs fast; what spills to RAM runs at CPU speed.* A dense model that spills is punishing (all weights hit every token); an **MoE with expert-offload** (`--n-cpu-moe`) is the one config that makes "little VRAM + lots of RAM" usable for a 30B-class model. Size model + 64K KV to VRAM; fully-in-VRAM (≥24 GB) beats any Mac tier here and, with vLLM, serves sessions in parallel.
+
+## Where the flagships stand (mid-2026)
+
+Two considerability tiers by *where they run*:
+
+- **Tier A — locally considerable (64–128 GB) via small-active MoE:** **Qwen3-Coder-Next (80B total / 3B active, 70.6% SWE-Bench)** fits **64 GB** and runs fast — the standout local flagship. DeepSeek V4 Flash (284B/13B, 79.0%, 1M ctx) needs ~128 GB. 70B-class dense fits 64 GB but is slow on Pro bandwidth.
+- **Tier B — remote-GPU / hosted (true frontier):** **DeepSeek V4 Pro (80.6% SWE-Bench, top open, leads LiveCodeBench 93.5 / Codeforces 3206)**, **Ornith 1.0 397B (82.4%, beats Opus 4.7's 80.8, edges DeepSeek V4 Pro & MiniMax M3)**, **GLM 5.2** (#1 open on Artificial-Analysis Intelligence Index; the **744B** variant tops Ornith 397B on coding), **MiniMax M3** (59.0% SWE-Bench Pro, 1M ctx), Qwen3.5-397B-A17B.
+
+Reality check (unchanged thesis): open frontier now lands **~70–82% SWE-Bench Verified**; closed frontier (**Opus 4.8**, GPT-5.x) still sits **high-80s to mid-90s**, and Opus 4.8 + GLM-5.2-744B still top Ornith 397B. Gemma 4 31B is a superb *generalist* flagship (Arena ~Sonnet-4.5-Thinking, #3 open-source, exceptional per-GB) but **not** a top agentic coder — that's DeepSeek/Qwen-Coder/Ornith territory. Treat promo-site comparative benchmarks (e.g. "beats 400B rivals," suspiciously low competitor AIME scores) with salt. **397B-class flagships are the remote-GPU-host upgrade, not a bigger-Mac upgrade** — same base_url swap, no other change.
+
 ## How to install and tune local inference
 
 The stack on the reference machine, and the settings that matter:
@@ -134,4 +172,8 @@ Realistic verdict: worker roles work on a local model behind the review gate and
 - Pi — https://github.com/earendil-works/pi · skills: https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md
 - MLX on Apple Silicon — https://ollama.com/blog/mlx
 - Apple M4 / M5 specs — https://en.wikipedia.org/wiki/Apple_M4 · https://en.wikipedia.org/wiki/Apple_M5
+- Gemma 4 26B-A4B vs 31B — https://huggingface.co/google/gemma-4-26B-A4B-it · https://avenchat.com/blog/gemma-4-26b-vs-31b
+- Ornith 1.0 family / benchmarks — https://ornith.site/models/ · https://ornith.site/benchmarks/
+- Open-weight flagship landscape (June 2026) — https://openrouter.ai/blog/insights/the-open-weight-models-that-matter-june-2026/
+- [[Hermes Agent]] — the local-agent runtime this model matrix feeds; 64K context is its binding constraint
 - [[Diagrams in Plans and Docs]] — vault diagram house standard

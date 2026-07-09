@@ -69,45 +69,56 @@ The small Ornith is a finetune of **Qwen3.5-9B** (a *3.5* base — one generatio
 
 - **`onion515/ornith-9b-dflash` is GGUF** (914 MB Q5_K_M, converted from upstream `z-lab/Qwen3.5-9B-DFlash`). It targets **llama.cpp / Ollama / LM Studio**, and needs a llama.cpp runtime with native DFlash support (b9831+). **`mlx-dspark` cannot load it** — it is not MLX.
   - **LM Studio route (simplest if you already run GGUF):** download `Ornith-1.0-9B-GGUF` as the main model and `onion515/ornith-9b-dflash` as the *draft model*, then enable LM Studio's built-in speculative decoding. Unverified: LM Studio's draft-model UI may not accept a DFlash-type drafter (it historically expects an ordinary smaller same-family model) and needs its bundled runtime at b9831+.
-- **mlx-dspark route:** needs an **MLX** build of the drafter (upstream `z-lab/Qwen3.5-9B-DFlash`) *and* an MLX build of Ornith-9B as `--model`. If no MLX conversion of the z-lab drafter is on HF, this route isn't available for the 9B yet.
+- **MLX route (via z-lab `dflash`, not mlx-dspark):** an MLX Ornith-9B target plus the reference `z-lab/Qwen3.5-9B-DFlash` drafter, which `dflash` loads directly (see §6).
   ```
-  mlx-dspark serve \
-    --model <ornith-9b-MLX-repo-or-local-path> \
-    --drafter <MLX build of z-lab/Qwen3.5-9B-DFlash> \
-    --mode dflash --kv-bits 8
+  dflash serve --model <ornith-9b-MLX-repo-or-local-path> --draft z-lab/Qwen3.5-9B-DFlash --port 8000
   ```
 
 MTP alternative (via **mlx-vlm**, not mlx-dspark): `protoLabsAI/Ornith-1.0-9B-MTP` / `phucngodev/Ornith-1.0-9B-MTP`.
 
 Rule of thumb the 9B makes concrete: **match formats.** GGUF target ↔ GGUF drafter ↔ llama.cpp/LM Studio; MLX target ↔ MLX drafter ↔ mlx-dspark. You cannot cross the streams.
 
-### 6. Qwen3.5-9B — manual DFlash drafter (note: 3.5, not 3.6)
+### 6. Qwen3.5-9B — use z-lab's `dflash` tool (note: 3.5, not 3.6)
 
 There is no Qwen**3.6**-9B — the small Qwen is **Qwen3.5-9B** (Qwen3.6 starts at 12B/27B). It has an official drafter, `z-lab/Qwen3.5-9B-DFlash`, and MLX target builds exist (`mlx-community/Qwen3.5-9B-MLX-4bit` / `-8bit` / `-bf16`).
 
+**Loader correction:** `mlx-dspark` won't load a `z-lab` reference drafter (its bundled registry is a Qwen3-gen/Gemma set). z-lab's own **`dflash`** package *does* load the reference drafter directly on MLX — no pre-converted MLX build needed. Use it for the z-lab drafters:
+
 ```
-mlx-dspark serve \
-  --model mlx-community/Qwen3.5-9B-MLX-4bit \
-  --drafter <MLX build of z-lab/Qwen3.5-9B-DFlash> \
-  --mode dflash --kv-bits 8
+# serve (OpenAI-compatible, :8000)
+dflash serve --model mlx-community/Qwen3.5-9B-MLX-4bit --draft z-lab/Qwen3.5-9B-DFlash --port 8000
+
+# quick A/B
+dflash generate --model mlx-community/Qwen3.5-9B-MLX-4bit --draft z-lab/Qwen3.5-9B-DFlash --prompt "..." --max-tokens 400
 ```
 
-Format catch (same as the Ornith-9B rule): the reference `z-lab/Qwen3.5-9B-DFlash` is not published as an MLX build in `mlx-community`, so for the mlx-dspark route you need a converted MLX drafter, or use **`dflash-mlx`** which handles the conversion. If you're on GGUF in LM Studio instead, pair a GGUF Qwen3.5-9B target with a GGUF DFlash drafter there.
+Install per `github.com/z-lab/dflash` (**unverified**: exact install command — likely `pip`/`uv`; the CLI/flags above are from its docs, confirm on first run). Point `--model` at your local LM Studio download (`~/.lmstudio/models/mlx-community/Qwen3.5-9B-MLX-4bit`) to skip a re-download. GGUF-in-LM-Studio alternative: pair a GGUF Qwen3.5-9B target with a GGUF DFlash drafter.
 
 ### 7. Qwen3.6-27B — official DFlash drafter (dense — biggest win)
 
 The dense 27B is the one that gains most from speculative decoding: dense models run far slower per token than the 35B-A3B MoE (~11 vs ~50 tok/s on the M4 Pro — see [[Local LLMs on Apple Silicon]]), so cutting verification rounds matters more. Official drafter: `z-lab/Qwen3.6-27B-DFlash` (pair with `Qwen/Qwen3.6-27B`). Your LM Studio "Qwen3.6 27B 4BIT MLX 16.08 GB" is the MLX target.
 
 ```
-mlx-dspark serve \
-  --model <Qwen3.6-27B MLX repo or local LM Studio path> \
-  --drafter <MLX build of z-lab/Qwen3.6-27B-DFlash> \
-  --mode dflash --kv-bits 8
+dflash serve --model <Qwen3.6-27B MLX repo or local LM Studio path> --draft z-lab/Qwen3.6-27B-DFlash --port 8000
 ```
+
+(Use z-lab's `dflash` tool — see §6 — since it loads the reference drafter on MLX directly; `mlx-dspark` doesn't know the Qwen3.6 registry.)
 
 Drafter options by format: `z-lab/Qwen3.6-27B-DFlash` (reference, needs MLX build for mlx-dspark) · `spiritbuun/Qwen3.6-27B-DFlash-GGUF` / `Ardenzard/Qwen3.6-27B-DFlash-GGUF` (GGUF, for llama.cpp/LM Studio) · `Hikari07jp/DSpark-Qwen3.6-27B-AEON-draft` (a DSpark+DFlash hybrid draft head tuned on AEON traces — only if you run the AEON-tuned 27B).
 
 If no drafter matches your chosen format, fall back to `--mode lookup` (drafter-free, any target) or the mlx-vlm MTP path with `mlx-community/Qwen3.6-…-MTP-4bit`.
+
+## What the speed-up costs
+
+Speculative decoding is not free, but the costs are mostly not where people fear:
+
+- **Output quality: none, when configured right.** DSpark/DFlash are **lossless** — the target verifies every drafted token, so the emitted text is identical to plain decoding at the same temperature. You are not trading accuracy for speed. (The one caveat: match sampling — greedy target ↔ greedy verify; a mismatch is a config bug, not an inherent cost.)
+- **Memory: real.** The drafter's weights (~1 GB for a small DFlash head, more for a larger one) plus its own KV cache sit resident *alongside* the target. On the 48 GB machine that's fine for a 9B/12B and tight-but-ok for a 27B/35B at 4-bit; it's the first thing to give if you're near the memory ceiling.
+- **Throughput can go negative.** This is the real trap. Speculative decoding wins only when the drafter's guesses are *accepted* often. On an already-fast MoE (the 35B-A3B runs ~50 tok/s because only ~3B params are active) the target is cheap per token, so a wrong draft's wasted verification can make it a net *loss* — community benchmarks report spec-decode going net-negative on some MoE/GGUF setups. It pays off most on **dense** models (the 27B), where each target token is expensive. Always A/B `baseline` vs `dflash` on your own machine before trusting it.
+- **Acceptance drops on finetunes.** A base-model drafter on a finetuned target (Ornith, uncensored, distill variants) predicts less well — hence Ornith-35B's ~1.9× vs the base's ~2.2×. Still a win, just smaller.
+- **Compute/energy + setup.** The drafter runs every step (more heat/power for the same tokens), and it's extra moving parts to install, match by format, and keep updated.
+
+Rule of thumb: **worth it on dense models, marginal-to-negative on fast MoEs, always measure.**
 
 ## How to pick — decision flow
 

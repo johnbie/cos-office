@@ -98,7 +98,12 @@ Install `dflash` (MLX): it's a source install, not PyPI —
 ```
 git clone https://github.com/z-lab/dflash && cd dflash
 uv venv .venv && source .venv/bin/activate && uv pip install -e ".[mlx]"
+uv pip install "transformers==4.57.1"   # the [mlx] extra under-pins transformers; 5.x breaks mlx-lm's AutoTokenizer.register
 ```
+
+**Two gotchas confirmed on the reference machine (2026-07-08):**
+1. The stock `dflash` MLX loader `KeyError`s on the current `z-lab/Qwen3.5-9B-DFlash` config — the drafter ships a newer schema (`rope_parameters.rope_theta`, `dflash_config.block_size`) than `load_draft()` reads. Two-line fix in `dflash/model_mlx.py`: `rope_theta=cfg.get("rope_theta") or cfg["rope_parameters"]["rope_theta"]` and `block_size=cfg.get("block_size") or cfg["dflash_config"]["block_size"]`.
+2. Once running, DFlash was **net-negative on the 9B**: baseline ~45 → DFlash ~38 tok/s (0.83×). The 9B is already fast, so drafter overhead outweighs the win (and the LM Studio 9B is the multimodal 4-bit build, which depresses acceptance vs the plain-text bf16 the drafter was trained on). Confirms the rule below: **spec-decode pays off on slow/dense targets, not small fast ones.**
 GGUF-in-LM-Studio alternative: pair a GGUF Qwen3.5-9B target with a GGUF DFlash drafter, no Python needed.
 
 ### 7. Qwen3.6-27B — official DFlash drafter (dense — biggest win)

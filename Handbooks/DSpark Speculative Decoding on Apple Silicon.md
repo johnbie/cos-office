@@ -147,6 +147,28 @@ Every run on the reference machine (M4 Pro, 48 GB), so results carry their exact
 
 Reading the matrix: (1) short-context win tracks **acceptance**, which tracks **workload predictability** (coding/structured is high) — not model size or dense-vs-MoE (the MoE beat the dense 27B; both lost to the 8-bit 9B). (2) **Higher target precision helps** — the only difference between the two 9B rows is 4-bit→8-bit, which lifted 1.13×→2.18×. (3) **Every model collapses at long context** with acceptance staying healthy throughout — the failure is the MLX backend's `O(context)` materialization, not the decoder.
 
+## DSpark (vs DFlash) — and which models can actually use it
+
+Everything above tests **DFlash** (z-lab drafters via the z-lab `dflash` library). **DSpark** is a different method (DeepSeek's semi-autoregressive drafter, `max_draft` defaults to 2) run via the **`mlx-dspark`** tool — a *different codebase*. Tested head-to-head on `mlx-community/Qwen3-8B-8bit` (baseline = `greedy_generate`; drafters `deepseek-ai/dspark_qwen3_8b_block7` and `z-lab/Qwen3-8B-DFlash-b16`; `mlx-dspark` Python API):
+
+| workload | baseline | DSpark | DFlash | accept/round (DS / DF) |
+|---|---|---|---|---|
+| predictable | 29.0 | **37.0 (1.28×)** | 25.7 (0.89×) | 2.7 / 3.4 |
+| mixed | 28.9 | **33.0 (1.14×)** | 21.0 (0.73×) | 2.4 / 2.7 |
+| creative | 26.8 | **29.4 (1.10×)** | 17.5 (0.65×) | 2.1 / 2.3 |
+
+Two findings: **(1) DSpark is net-positive on every workload incl. creative** (DFlash was always negative here) — it wins *despite lower acceptance* because its semi-autoregressive drafting has far less per-round overhead than DFlash's full block. **(2) The catastrophic long-context collapse is library-specific, not inherent to MLX.** DSpark long-context on `mlx-dspark` (metric here is end-to-end incl. prefill, so absolutes drop with context; the *ratio* is apples-to-apples): 2K 0.99× → 8K 0.98× → 17K 0.97× → 26K 0.89×, accept steady ~2.2, **no OOM at 26K**. It degrades *gracefully to parity* — the opposite of the z-lab `dflash` library's 0.10×-and-OOM. So a well-implemented MLX backend stays stable; the collapse documented above is the z-lab `dflash` library's full-sequence materialization bug.
+
+**Which models can use DSpark (the good method) on MLX today:**
+
+| Model | DSpark drafter | Usable on MLX now |
+|---|---|---|
+| Qwen3-4B / 8B (older) | `deepseek-ai/dspark_qwen3_*` | ✅ yes (short-context win; parity long) |
+| Gemma-4-12B | `dspark_gemma4_12b` | ❌ blocked — all MLX builds are `gemma4_unified` (multimodal); `mlx-vlm` lacks the loader |
+| Qwen3.5-9B · Qwen3.6-27B · 35B-A3B MoE · Ornith | none published | ❌ DFlash-only (the weak path) |
+
+**Bottom line for the models people actually want (Qwen3.5/3.6, Ornith):** the good method (DSpark) has no drafters for them; the method that *does* (DFlash) doesn't pay off on Apple Silicon. Neither path delivers a usable MLX win today. Practical speedup = **MTP self-speculative** builds (drafter baked in, no missing-drafter / external-overhead problem) — e.g. `Ornith-1.0-9B-MTP`, `Qwen3.5-9B-MTP`. Revisit DSpark when its drafters ship for Qwen3.5/3.6 and `mlx-vlm` gains unified-Gemma support.
+
 ## How to pick — decision flow
 
 ```mermaid

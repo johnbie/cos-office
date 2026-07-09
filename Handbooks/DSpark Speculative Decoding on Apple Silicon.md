@@ -1,0 +1,104 @@
+---
+type: handbook
+tags: [handbook, local-llm, apple-silicon, speculative-decoding, dspark, dflash, mlx, lm-studio, inference]
+created: 2026-07-08
+created-at: 2026-07-08T00:00:00-07:00
+status: active
+---
+
+# DSpark Speculative Decoding on Apple Silicon
+
+Speculative decoding (a small "drafter" proposes tokens, the target model verifies them — same output, less wall-clock) does run natively on Apple Silicon after all, via **`mlx-dspark`** — an MLX port of DeepSeek's DSpark and z-lab's DFlash drafters. This corrects the earlier belief (see [[Local LLMs on Apple Silicon]]) that DSpark was CUDA-only and unusable on a Mac. This handbook is the run-it reference: which exact command to run for each model type, and when the automatic drafter does *not* exist so you must pass one by hand.
+
+The catch that drives everything below: **`mlx-dspark` only auto-resolves a drafter for the Qwen3 (older) generation and Gemma-4-12B.** The models actually in use here are **Qwen3.6** generation (and Ornith, a finetune of Qwen3.6) — a generation newer than the bundled registry — so for those you must pass `--drafter` explicitly. A base-Qwen drafter transfers to its Ornith finetune because a finetune keeps the base architecture and vocab.
+
+## What is installed
+
+- Installed as an isolated CLI via `uv tool install mlx-dspark` → executable at `~/.local/bin/mlx-dspark` (version 0.3.1 at write time). Ensure `~/.local/bin` is on `PATH`.
+- It downloads MLX-format weights from Hugging Face on first use — it does **not** reuse the GGUF files in LM Studio. It *can* load a local MLX model directory (e.g. an LM Studio MLX build) by passing a path to `--model`.
+- List the auto-resolving targets any time: `mlx-dspark models`.
+- Modes (`--mode`): `dspark` (DSpark drafter) · `dflash` (z-lab block-diffusion drafter) · `lookup` (drafter-free prompt-lookup, works on *any* target, smaller/situational gains) · `baseline` (plain decode, for A/B) · `auto` (best available: dspark → dflash → lookup).
+
+## What to run for each model type
+
+Serving exposes an OpenAI-compatible API at `http://127.0.0.1:8080/v1`; point any client (or LM Studio's OpenAI base URL) there. Swap `serve` for `generate --prompt "..."` to test a single completion instead.
+
+### 1. Qwen3 8B / 4B — auto drafter (bundled)
+
+Drafter resolves automatically; nothing extra to pass.
+
+```
+mlx-dspark serve --model mlx-community/Qwen3-8B-8bit --mode auto --max-batch 4 --kv-bits 8
+```
+
+### 2. Gemma-4 12B-it — auto drafter (bundled)
+
+Also first-class in the registry — the answer to "does it support Gemma": yes.
+
+```
+mlx-dspark serve --model mlx-community/gemma-4-12B-it-8bit --mode auto --kv-bits 8
+```
+
+### 3. Qwen3.6-35B-A3B MoE — manual DFlash drafter
+
+Your local model (`~/.lmstudio/models/lmstudio-community/Qwen3.6-35B-A3B-MLX-4bit`, or the HF repo). No auto-resolve — pass the matching drafter. Base `Qwen3.6-35B-A3B-4bit` under MLX DFlash has been measured at ~2.2× / ~91% acceptance.
+
+```
+mlx-dspark serve \
+  --model mlx-community/Qwen3.6-35B-A3B-MLX-4bit \
+  --drafter z-lab/Qwen3.6-35B-A3B-DFlash \
+  --mode dflash --kv-bits 8
+```
+
+To run the local LM Studio copy instead of re-downloading, set `--model ~/.lmstudio/models/lmstudio-community/Qwen3.6-35B-A3B-MLX-4bit`.
+
+### 4. Ornith-1.0-35B — same drafter as its base
+
+Ornith-35B is a light RL post-train of `Qwen3.6-35B-A3B`, so it reuses the **same** DFlash drafter. Reported ~70% position-0 acceptance, ~3.5 mean accepted tokens, ~1.89× (slightly below the base because it's a finetune). Point `--model` at the Ornith MLX repo, keep the drafter:
+
+```
+mlx-dspark serve \
+  --model <ornith-35b-mlx-repo-or-local-path> \
+  --drafter z-lab/Qwen3.6-35B-A3B-DFlash \
+  --mode dflash --kv-bits 8
+```
+
+### 5. Qwen3.6-9B / 27B and Ornith-9B — no matched drafter (yet)
+
+No DFlash/DSpark drafter is published for these sizes at write time. Two options:
+
+- **Drafter-free lookup** — works on any target, best on repetitive/code output, smaller gains:
+  ```
+  mlx-dspark serve --model <9b-or-27b-mlx-repo> --mode lookup --kv-bits 8
+  ```
+- **Native MTP** (Qwen3.6 ships multi-token-prediction layers) via the `mlx-community/Qwen3.6-…-MTP-4bit` drafters through **mlx-vlm**, not `mlx-dspark`. Use this if a per-size MTP drafter exists on HF.
+
+## How to pick — decision flow
+
+```mermaid
+flowchart TD
+  q{"Which model?"}
+  q -->|"Qwen3 4B/8B or Gemma-4-12B"| A["--mode auto<br/>(drafter auto-resolves)"]
+  q -->|"Qwen3.6-35B-A3B / Ornith-35B"| B["--mode dflash<br/>--drafter z-lab/Qwen3.6-35B-A3B-DFlash"]
+  q -->|"Qwen3.6-9B / 27B / Ornith-9B"| C{"MTP drafter on HF?"}
+  C -->|yes| D["mlx-vlm MTP path<br/>(not mlx-dspark)"]
+  C -->|no| E["--mode lookup<br/>(drafter-free)"]
+  B --> V{"Loader accepts<br/>Qwen3.6 arch?"}
+  V -->|no| F["fallback: dflash-mlx tool"]
+  V -->|yes| G["serve /v1"]
+```
+
+## How to verify and fall back
+
+- **A/B the speedup:** run the same prompt twice with `generate`, `--mode baseline` then `--mode dflash`, `--max-new-tokens 400`. Server responses also carry `x_mlx_dspark` headers reporting acceptance length and tokens/sec.
+- **Unverified caveat — read before relying:** it has *not* yet been confirmed on this machine that `mlx-dspark` 0.3.1's loader accepts a **Qwen3.6-generation** target+drafter (its registry is one generation behind). If it errors on the architecture, use the purpose-built fallback **`dflash-mlx`** (Aryagm / bstnxbt), which is proven on Qwen3.6-35B-A3B, or the mlx-vlm MTP path. Test before trusting §3–4 in a real workflow.
+- **RAM:** on the 48 GB reference machine, the 35B-A3B 4bit (~20 GB) plus a DFlash drafter fits, but leave headroom (raise the Metal wired limit only if needed — see [[Local LLMs on Apple Silicon]]).
+
+## Reference
+
+- mlx-dspark — https://github.com/ARahim3/mlx-dspark · https://pypi.org/project/mlx-dspark/
+- z-lab/Qwen3.6-35B-A3B-DFlash — https://huggingface.co/z-lab/Qwen3.6-35B-A3B-DFlash
+- mlx-community MTP drafters — https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-MTP-4bit
+- dflash-mlx (fallback) — https://github.com/Aryagm/dflash-mlx · https://github.com/bstnxbt/dflash-mlx
+- Ornith field measurements — https://note.com/samehadaonsen/n/n97e3d6a65cf3?hl=en
+- [[Local LLMs on Apple Silicon]] — hardware constraints, model landscape, LM Studio tuning

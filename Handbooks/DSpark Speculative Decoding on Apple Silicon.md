@@ -63,9 +63,24 @@ mlx-dspark serve \
   --mode dflash --kv-bits 8
 ```
 
-### 5. Qwen3.6-9B / 27B and Ornith-9B — no matched drafter (yet)
+### 5. Ornith-1.0-9B — manual DFlash drafter (published by the community)
 
-No DFlash/DSpark drafter is published for these sizes at write time. Two options:
+The small Ornith is a finetune of **Qwen3.5-9B** (a *3.5* base — one generation below the 35B's Qwen3.6 base), a hybrid linear+full-attention model. A dedicated DFlash drafter is published: **`onion515/ornith-9b-dflash`** (its MTP head was KL-distilled against Ornith's own hidden states, so it's a closer match than a generic base drafter).
+
+```
+mlx-dspark serve \
+  --model <ornith-9b-mlx-repo-or-local-path> \
+  --drafter onion515/ornith-9b-dflash \
+  --mode dflash --kv-bits 8
+```
+
+MTP alternative (via **mlx-vlm**, not mlx-dspark): `protoLabsAI/Ornith-1.0-9B-MTP` / `phucngodev/Ornith-1.0-9B-MTP`.
+
+Extra caveat for this one: the hybrid linear+full-attention architecture is more likely than the plain-transformer targets above to trip an mlx-dspark loader that doesn't recognize it. Same fallback applies — test with `generate` first; drop to `dflash-mlx` or the MTP path if it rejects the arch.
+
+### 6. Qwen3.6-9B / 27B — no matched drafter (yet)
+
+No DFlash/DSpark drafter is published for these dense sizes at write time. Two options:
 
 - **Drafter-free lookup** — works on any target, best on repetitive/code output, smaller gains:
   ```
@@ -80,7 +95,8 @@ flowchart TD
   q{"Which model?"}
   q -->|"Qwen3 4B/8B or Gemma-4-12B"| A["--mode auto<br/>(drafter auto-resolves)"]
   q -->|"Qwen3.6-35B-A3B / Ornith-35B"| B["--mode dflash<br/>--drafter z-lab/Qwen3.6-35B-A3B-DFlash"]
-  q -->|"Qwen3.6-9B / 27B / Ornith-9B"| C{"MTP drafter on HF?"}
+  q -->|"Ornith-9B"| H["--mode dflash<br/>--drafter onion515/ornith-9b-dflash"]
+  q -->|"Qwen3.6-9B / 27B"| C{"MTP drafter on HF?"}
   C -->|yes| D["mlx-vlm MTP path<br/>(not mlx-dspark)"]
   C -->|no| E["--mode lookup<br/>(drafter-free)"]
   B --> V{"Loader accepts<br/>Qwen3.6 arch?"}
@@ -98,6 +114,8 @@ flowchart TD
 
 - mlx-dspark — https://github.com/ARahim3/mlx-dspark · https://pypi.org/project/mlx-dspark/
 - z-lab/Qwen3.6-35B-A3B-DFlash — https://huggingface.co/z-lab/Qwen3.6-35B-A3B-DFlash
+- onion515/ornith-9b-dflash (Ornith-9B DFlash drafter) — https://huggingface.co/onion515/ornith-9b-dflash
+- Ornith-9B MTP drafters — https://huggingface.co/protoLabsAI/Ornith-1.0-9B-MTP · https://huggingface.co/phucngodev/Ornith-1.0-9B-MTP
 - mlx-community MTP drafters — https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-MTP-4bit
 - dflash-mlx (fallback) — https://github.com/Aryagm/dflash-mlx · https://github.com/bstnxbt/dflash-mlx
 - Ornith field measurements — https://note.com/samehadaonsen/n/n97e3d6a65cf3?hl=en

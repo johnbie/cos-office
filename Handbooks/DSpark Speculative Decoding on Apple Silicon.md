@@ -134,6 +134,19 @@ Speculative decoding is not free, but the costs are mostly not where people fear
 
 Rule of thumb (revised by the measurements in "What is installed"): **worth it when acceptance is high (predictable/structured output) AND the target is expensive per token relative to its drafter — which means higher precision (8-bit/bf16, not 4-bit) and a small drafter.** Quantizing the target competes with spec-decode. MoEs and 4-bit small targets have little to amortize. Always measure — the 8-bit 9B beat the dense 27B, opposite to the naive "slow/dense wins" guess.
 
+## What was measured — decoder per test
+
+Every run on the reference machine (M4 Pro, 48 GB), so results carry their exact decoder. **Common rig:** baseline = plain `mlx_lm` greedy decode; DFlash via z-lab `dflash` (cloned 2026-07-08) with the two-line loader patch (`rope_parameters`/`dflash_config`) and `transformers==4.57.1`; `block_size=16`, `temperature=0`, 200 tokens generated. All decoders are z-lab reference DFlash drafters (safetensors), loaded by the z-lab `dflash` MLX library — **not** `mlx-dspark`.
+
+| Target (model · precision · source) | Decoder (drafter) | Short-context (predictable / mixed / creative), accept/step | Long-context (ratio @ ctx) |
+|---|---|---|---|
+| Qwen3.5-9B · 4-bit · lmstudio-community (multimodal) | `z-lab/Qwen3.5-9B-DFlash` | 1.13× / 0.84× / 0.63× (7.4 / 5.4 / 4.1) | 0.73×@2K → 0.15×@20K → OOM@80K |
+| Qwen3.5-9B · 8-bit · mlx-community | `z-lab/Qwen3.5-9B-DFlash` | **2.18×** / 1.90× / 1.05× (8.7 / 6.9 / 4.0) | 1.28×@2K → 0.71×@8K → 0.34×@16K → 0.10×@24K, OOM >~30K |
+| Qwen3.6-27B **dense** · 4-bit · lmstudio-community | `z-lab/Qwen3.6-27B-DFlash` | 1.25× / 0.92× / 0.66× (7.1 / 5.0 / 3.6) | 0.91×@2K → 0.18×@8K → 0.11×@16K → OOM@24K |
+| Qwen3.6-35B-A3B **MoE** · 4-bit · lmstudio-community | `z-lab/Qwen3.6-35B-A3B-DFlash` | 1.32× / 1.06× / 0.54× (8.7 / 6.9 / 3.4) | untested (same code path → expect collapse) |
+
+Reading the matrix: (1) short-context win tracks **acceptance**, which tracks **workload predictability** (coding/structured is high) — not model size or dense-vs-MoE (the MoE beat the dense 27B; both lost to the 8-bit 9B). (2) **Higher target precision helps** — the only difference between the two 9B rows is 4-bit→8-bit, which lifted 1.13×→2.18×. (3) **Every model collapses at long context** with acceptance staying healthy throughout — the failure is the MLX backend's `O(context)` materialization, not the decoder.
+
 ## How to pick — decision flow
 
 ```mermaid

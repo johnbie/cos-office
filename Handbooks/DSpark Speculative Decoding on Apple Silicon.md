@@ -219,4 +219,5 @@ flowchart TD
 - mlx-community MTP drafters — https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-MTP-4bit
 - dflash-mlx (fallback) — https://github.com/Aryagm/dflash-mlx · https://github.com/bstnxbt/dflash-mlx
 - Ornith field measurements — https://note.com/samehadaonsen/n/n97e3d6a65cf3?hl=en
+- [[DFlash Bench README]] — reproducibility scripts + env setup for every measurement in this handbook
 - [[Local LLMs on Apple Silicon]] — hardware constraints, model landscape, LM Studio tuning

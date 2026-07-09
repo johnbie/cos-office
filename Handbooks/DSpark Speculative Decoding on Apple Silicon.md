@@ -69,10 +69,7 @@ The small Ornith is a finetune of **Qwen3.5-9B** (a *3.5* base — one generatio
 
 - **`onion515/ornith-9b-dflash` is GGUF** (914 MB Q5_K_M, converted from upstream `z-lab/Qwen3.5-9B-DFlash`). It targets **llama.cpp / Ollama / LM Studio**, and needs a llama.cpp runtime with native DFlash support (b9831+). **`mlx-dspark` cannot load it** — it is not MLX.
   - **LM Studio route (simplest if you already run GGUF):** download `Ornith-1.0-9B-GGUF` as the main model and `onion515/ornith-9b-dflash` as the *draft model*, then enable LM Studio's built-in speculative decoding. Unverified: LM Studio's draft-model UI may not accept a DFlash-type drafter (it historically expects an ordinary smaller same-family model) and needs its bundled runtime at b9831+.
-- **MLX route (via z-lab `dflash`, not mlx-dspark):** an MLX Ornith-9B target plus the reference `z-lab/Qwen3.5-9B-DFlash` drafter, which `dflash` loads directly (see §6).
-  ```
-  dflash serve --model <ornith-9b-MLX-repo-or-local-path> --draft z-lab/Qwen3.5-9B-DFlash --port 8000
-  ```
+- **MLX route (via z-lab `dflash`, not mlx-dspark):** an MLX Ornith-9B target plus the reference `z-lab/Qwen3.5-9B-DFlash` drafter, loaded through z-lab's `dflash` Python library (see §6). Note: `dflash` on MLX is a **scripting/benchmark** library, not a server — to *serve* an OpenAI endpoint use `mlx-dspark serve --drafter …` instead.
 
 MTP alternative (via **mlx-vlm**, not mlx-dspark): `protoLabsAI/Ornith-1.0-9B-MTP` / `phucngodev/Ornith-1.0-9B-MTP`.
 
@@ -82,27 +79,37 @@ Rule of thumb the 9B makes concrete: **match formats.** GGUF target ↔ GGUF dra
 
 There is no Qwen**3.6**-9B — the small Qwen is **Qwen3.5-9B** (Qwen3.6 starts at 12B/27B). It has an official drafter, `z-lab/Qwen3.5-9B-DFlash`, and MLX target builds exist (`mlx-community/Qwen3.5-9B-MLX-4bit` / `-8bit` / `-bf16`).
 
-**Loader correction:** `mlx-dspark` won't load a `z-lab` reference drafter (its bundled registry is a Qwen3-gen/Gemma set). z-lab's own **`dflash`** package *does* load the reference drafter directly on MLX — no pre-converted MLX build needed. Use it for the z-lab drafters:
+Two tools, two jobs — and this is the important distinction:
 
+- **`mlx-dspark serve` = the OpenAI server**, but its bundled registry only auto-resolves the Qwen3-gen/Gemma set. Pass the z-lab drafter by hand: `mlx-dspark serve --model mlx-community/Qwen3.5-9B-MLX-4bit --drafter z-lab/Qwen3.5-9B-DFlash --mode dflash --kv-bits 8`. **Unverified** that its loader accepts the Qwen3.5/3.6 arch — test before relying.
+- **z-lab's `dflash` = the reference loader, but a Python library on MLX, NOT a server.** It has no `serve`/`generate` CLI (verified: no console entry points). Use it to *confirm/benchmark* that the drafter accelerates your model:
+  ```python
+  from dflash.model_mlx import load, load_draft, stream_generate
+  model, tok = load("mlx-community/Qwen3.5-9B-MLX-4bit")   # or a local LM Studio path
+  draft = load_draft("z-lab/Qwen3.5-9B-DFlash")
+  prompt = tok.apply_chat_template([{"role":"user","content":"..."}], tokenize=False, add_generation_prompt=True)
+  for r in stream_generate(model, draft, tok, prompt, block_size=16, max_tokens=2048, temperature=0.6):
+      print(r.text, end="", flush=True)
+  print(f"\n{r.generation_tps:.2f} tok/s")
+  ```
+  Benchmark harness: `python -m dflash.benchmark --backend mlx …`.
+
+Install `dflash` (MLX): it's a source install, not PyPI —
 ```
-# serve (OpenAI-compatible, :8000)
-dflash serve --model mlx-community/Qwen3.5-9B-MLX-4bit --draft z-lab/Qwen3.5-9B-DFlash --port 8000
-
-# quick A/B
-dflash generate --model mlx-community/Qwen3.5-9B-MLX-4bit --draft z-lab/Qwen3.5-9B-DFlash --prompt "..." --max-tokens 400
+git clone https://github.com/z-lab/dflash && cd dflash
+uv venv .venv && source .venv/bin/activate && uv pip install -e ".[mlx]"
 ```
-
-Install per `github.com/z-lab/dflash` (**unverified**: exact install command — likely `pip`/`uv`; the CLI/flags above are from its docs, confirm on first run). Point `--model` at your local LM Studio download (`~/.lmstudio/models/mlx-community/Qwen3.5-9B-MLX-4bit`) to skip a re-download. GGUF-in-LM-Studio alternative: pair a GGUF Qwen3.5-9B target with a GGUF DFlash drafter.
+GGUF-in-LM-Studio alternative: pair a GGUF Qwen3.5-9B target with a GGUF DFlash drafter, no Python needed.
 
 ### 7. Qwen3.6-27B — official DFlash drafter (dense — biggest win)
 
 The dense 27B is the one that gains most from speculative decoding: dense models run far slower per token than the 35B-A3B MoE (~11 vs ~50 tok/s on the M4 Pro — see [[Local LLMs on Apple Silicon]]), so cutting verification rounds matters more. Official drafter: `z-lab/Qwen3.6-27B-DFlash` (pair with `Qwen/Qwen3.6-27B`). Your LM Studio "Qwen3.6 27B 4BIT MLX 16.08 GB" is the MLX target.
 
-```
-dflash serve --model <Qwen3.6-27B MLX repo or local LM Studio path> --draft z-lab/Qwen3.6-27B-DFlash --port 8000
-```
+Serve it with `mlx-dspark` (drafter passed by hand); use z-lab `dflash`'s Python API to benchmark first (both per §6):
 
-(Use z-lab's `dflash` tool — see §6 — since it loads the reference drafter on MLX directly; `mlx-dspark` doesn't know the Qwen3.6 registry.)
+```
+mlx-dspark serve --model <Qwen3.6-27B MLX repo or local LM Studio path> --drafter z-lab/Qwen3.6-27B-DFlash --mode dflash --kv-bits 8
+```
 
 Drafter options by format: `z-lab/Qwen3.6-27B-DFlash` (reference, needs MLX build for mlx-dspark) · `spiritbuun/Qwen3.6-27B-DFlash-GGUF` / `Ardenzard/Qwen3.6-27B-DFlash-GGUF` (GGUF, for llama.cpp/LM Studio) · `Hikari07jp/DSpark-Qwen3.6-27B-AEON-draft` (a DSpark+DFlash hybrid draft head tuned on AEON traces — only if you run the AEON-tuned 27B).
 

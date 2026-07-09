@@ -81,15 +81,33 @@ MTP alternative (via **mlx-vlm**, not mlx-dspark): `protoLabsAI/Ornith-1.0-9B-MT
 
 Rule of thumb the 9B makes concrete: **match formats.** GGUF target ↔ GGUF drafter ↔ llama.cpp/LM Studio; MLX target ↔ MLX drafter ↔ mlx-dspark. You cannot cross the streams.
 
-### 6. Qwen3.6-9B / 27B — no matched drafter (yet)
+### 6. Qwen3.5-9B — manual DFlash drafter (note: 3.5, not 3.6)
 
-No DFlash/DSpark drafter is published for these dense sizes at write time. Two options:
+There is no Qwen**3.6**-9B — the small Qwen is **Qwen3.5-9B** (Qwen3.6 starts at 12B/27B). It has an official drafter, `z-lab/Qwen3.5-9B-DFlash`, and MLX target builds exist (`mlx-community/Qwen3.5-9B-MLX-4bit` / `-8bit` / `-bf16`).
 
-- **Drafter-free lookup** — works on any target, best on repetitive/code output, smaller gains:
-  ```
-  mlx-dspark serve --model <9b-or-27b-mlx-repo> --mode lookup --kv-bits 8
-  ```
-- **Native MTP** (Qwen3.6 ships multi-token-prediction layers) via the `mlx-community/Qwen3.6-…-MTP-4bit` drafters through **mlx-vlm**, not `mlx-dspark`. Use this if a per-size MTP drafter exists on HF.
+```
+mlx-dspark serve \
+  --model mlx-community/Qwen3.5-9B-MLX-4bit \
+  --drafter <MLX build of z-lab/Qwen3.5-9B-DFlash> \
+  --mode dflash --kv-bits 8
+```
+
+Format catch (same as the Ornith-9B rule): the reference `z-lab/Qwen3.5-9B-DFlash` is not published as an MLX build in `mlx-community`, so for the mlx-dspark route you need a converted MLX drafter, or use **`dflash-mlx`** which handles the conversion. If you're on GGUF in LM Studio instead, pair a GGUF Qwen3.5-9B target with a GGUF DFlash drafter there.
+
+### 7. Qwen3.6-27B — official DFlash drafter (dense — biggest win)
+
+The dense 27B is the one that gains most from speculative decoding: dense models run far slower per token than the 35B-A3B MoE (~11 vs ~50 tok/s on the M4 Pro — see [[Local LLMs on Apple Silicon]]), so cutting verification rounds matters more. Official drafter: `z-lab/Qwen3.6-27B-DFlash` (pair with `Qwen/Qwen3.6-27B`). Your LM Studio "Qwen3.6 27B 4BIT MLX 16.08 GB" is the MLX target.
+
+```
+mlx-dspark serve \
+  --model <Qwen3.6-27B MLX repo or local LM Studio path> \
+  --drafter <MLX build of z-lab/Qwen3.6-27B-DFlash> \
+  --mode dflash --kv-bits 8
+```
+
+Drafter options by format: `z-lab/Qwen3.6-27B-DFlash` (reference, needs MLX build for mlx-dspark) · `spiritbuun/Qwen3.6-27B-DFlash-GGUF` / `Ardenzard/Qwen3.6-27B-DFlash-GGUF` (GGUF, for llama.cpp/LM Studio) · `Hikari07jp/DSpark-Qwen3.6-27B-AEON-draft` (a DSpark+DFlash hybrid draft head tuned on AEON traces — only if you run the AEON-tuned 27B).
+
+If no drafter matches your chosen format, fall back to `--mode lookup` (drafter-free, any target) or the mlx-vlm MTP path with `mlx-community/Qwen3.6-…-MTP-4bit`.
 
 ## How to pick — decision flow
 
@@ -100,11 +118,13 @@ flowchart TD
   q -->|"Qwen3.6-35B-A3B / Ornith-35B"| B["--mode dflash<br/>--drafter z-lab/Qwen3.6-35B-A3B-DFlash"]
   q -->|"Ornith-9B (GGUF)"| H["LM Studio spec-decode<br/>draft = onion515/ornith-9b-dflash"]
   q -->|"Ornith-9B (MLX)"| I["mlx-dspark --mode dflash<br/>drafter = MLX z-lab/Qwen3.5-9B-DFlash*"]
-  q -->|"Qwen3.6-9B / 27B"| C{"MTP drafter on HF?"}
-  C -->|yes| D["mlx-vlm MTP path<br/>(not mlx-dspark)"]
-  C -->|no| E["--mode lookup<br/>(drafter-free)"]
-  B --> V{"Loader accepts<br/>Qwen3.6 arch?"}
-  V -->|no| F["fallback: dflash-mlx tool"]
+  q -->|"Qwen3.5-9B"| C["--mode dflash<br/>drafter = MLX z-lab/Qwen3.5-9B-DFlash*"]
+  q -->|"Qwen3.6-27B (dense)"| D["--mode dflash<br/>drafter = MLX z-lab/Qwen3.6-27B-DFlash*"]
+  I --> V
+  C --> V
+  D --> V
+  B --> V{"mlx-dspark loader<br/>accepts the arch?"}
+  V -->|no| F["fallback: dflash-mlx<br/>or GGUF + LM Studio"]
   V -->|yes| G["serve /v1"]
 ```
 
@@ -119,7 +139,9 @@ flowchart TD
 - mlx-dspark — https://github.com/ARahim3/mlx-dspark · https://pypi.org/project/mlx-dspark/
 - z-lab/Qwen3.6-35B-A3B-DFlash — https://huggingface.co/z-lab/Qwen3.6-35B-A3B-DFlash
 - onion515/ornith-9b-dflash (Ornith-9B DFlash drafter — **GGUF**, for llama.cpp/LM Studio) — https://huggingface.co/onion515/ornith-9b-dflash
-- z-lab/Qwen3.5-9B-DFlash (upstream drafter Ornith-9B derives from) — https://huggingface.co/z-lab/Qwen3.5-9B-DFlash
+- z-lab/Qwen3.5-9B-DFlash (base drafter for Qwen3.5-9B; Ornith-9B derives from it) — https://huggingface.co/z-lab/Qwen3.5-9B-DFlash
+- z-lab/Qwen3.6-27B-DFlash (official 27B drafter) — https://huggingface.co/z-lab/Qwen3.6-27B-DFlash · GGUF: https://huggingface.co/spiritbuun/Qwen3.6-27B-DFlash-GGUF · AEON DSpark variant: https://huggingface.co/Hikari07jp/DSpark-Qwen3.6-27B-AEON-draft
+- mlx-community Qwen3.5-9B MLX target builds — https://huggingface.co/mlx-community/Qwen3.5-9B-MLX-4bit
 - Ornith-9B MTP drafters — https://huggingface.co/protoLabsAI/Ornith-1.0-9B-MTP · https://huggingface.co/phucngodev/Ornith-1.0-9B-MTP
 - mlx-community MTP drafters — https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-MTP-4bit
 - dflash-mlx (fallback) — https://github.com/Aryagm/dflash-mlx · https://github.com/bstnxbt/dflash-mlx

@@ -12,6 +12,19 @@ Speculative decoding (a small "drafter" proposes tokens, the target model verifi
 
 The catch that drives everything below: **`mlx-dspark` only auto-resolves a drafter for the Qwen3 (older) generation and Gemma-4-12B.** The models actually in use here are **Qwen3.6** generation (and Ornith, a finetune of Qwen3.6) — a generation newer than the bundled registry — so for those you must pass `--drafter` explicitly. A base-Qwen drafter transfers to its Ornith finetune because a finetune keeps the base architecture and vocab.
 
+## Bottom line (measured end-to-end, 2026-07-08)
+
+Tested on the reference M4 Pro across Qwen3.5-9B (4-bit + 8-bit), Qwen3.6-27B dense, Qwen3.6-35B-A3B MoE, and Qwen3-8B — DFlash via the z-lab `dflash` library, DSpark via `mlx-dspark`. Verdict:
+
+- **For the models we actually use (Qwen3.5/3.6, Ornith): not worth it today.** Only **DFlash** drafters exist for them, and DFlash on MLX is net-negative at short context and *collapses* at long context (the z-lab library's `O(context)` materialization bug — net-negative by ~8K, OOM ~24–30K).
+- **DSpark is the better method** — net-positive on every workload (1.10–1.28× on Qwen3-8B) and, crucially, **no long-context collapse** (parity to 26K, no OOM). So the catastrophic collapse was library-specific, not inherent to MLX. **But DSpark has no drafters for our models** — only Qwen3-4B/8B/14B (+ Gemma-4-12B, itself blocked by the multimodal loader gap).
+- **Wins are short-context + high-acceptance only.** Coding is high-acceptance (good) but usually *long context* (bad) — and the benefit is gone by a few K tokens even on supported models. The fast **MoE gains least** (cheap per token).
+- **Higher target precision helps** (8-bit beat 4-bit: the drafter has more to amortize and acceptance rises); **quantization competes with spec-decode**.
+- **Practical speedup for our models = MTP self-speculative builds** (`Ornith-1.0-9B-MTP`, `Qwen3.5-9B-MTP` — drafter baked in, no missing-drafter problem) plus MLX-over-GGUF / GPU-offload / KV-quant. The 60–85% headline numbers need a rented **NVIDIA GPU**, not the Mac.
+- **Revisit when** clean DSpark (or z-lab PARO) drafters ship for Qwen3.5/3.6 — community work on Qwen3.6 has started.
+
+Full measurements, commands, and the decoder-per-test matrix below.
+
 ## What is installed
 
 - Installed as an isolated CLI via `uv tool install mlx-dspark` → executable at `~/.local/bin/mlx-dspark` (version 0.3.1 at write time). Ensure `~/.local/bin` is on `PATH`.

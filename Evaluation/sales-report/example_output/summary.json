@@ -1,0 +1,90 @@
+{
+  "totals": {
+    "total_revenue": 3962.97,
+    "total_orders": 10,
+    "total_units": 20,
+    "average_order_value": 396.3
+  },
+  "by_product": [
+    {
+      "product": "Mechanical Keyboard",
+      "revenue": 2598.0,
+      "units": 2
+    },
+    {
+      "product": "4K Monitor",
+      "revenue": 1047.0,
+      "units": 3
+    },
+    {
+      "product": "Webcam",
+      "revenue": 158.0,
+      "units": 2
+    },
+    {
+      "product": "USB-C Cable",
+      "revenue": 76.0,
+      "units": 8
+    },
+    {
+      "product": "Wireless Mouse",
+      "revenue": 59.97,
+      "units": 3
+    },
+    {
+      "product": "HDMI Cable",
+      "revenue": 24.0,
+      "units": 2
+    }
+  ],
+  "by_month": [
+    {
+      "month": "2026-01",
+      "revenue": 1387.47
+    },
+    {
+      "month": "2026-02",
+      "revenue": 769.5
+    },
+    {
+      "month": "2026-03",
+      "revenue": 1806.0
+    }
+  ],
+  "top_customers": [
+    {
+      "customer": "Dave Lee",
+      "revenue": 1997.0
+    },
+    {
+      "customer": "Bob Smith",
+      "revenue": 1299.0
+    },
+    {
+      "customer": "Carla Diaz",
+      "revenue": 368.99
+    },
+    {
+      "customer": "Alice Nguyen",
+      "revenue": 273.98
+    },
+    {
+      "customer": "(unknown)",
+      "revenue": 24.0
+    }
+  ],
+  "data_quality": {
+    "rows_read": 16,
+    "rows_kept": 10,
+    "duplicates_removed": 1,
+    "rows_skipped": 6,
+    "skipped_reasons": {
+      "invalid quantity (blank)": 1,
+      "unparseable date": 1,
+      "missing order_id": 1,
+      "invalid quantity (zero or negative)": 1,
+      "invalid price (zero or negative)": 1,
+      "blank row": 1
+    }
+  }
+}

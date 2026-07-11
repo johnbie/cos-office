@@ -1,0 +1,102 @@
+{
+  "summary": {
+    "total_revenue": 803.76,
+    "total_orders": 11,
+    "total_units_sold": 24,
+    "average_order_value": 73.07
+  },
+  "by_product": [
+    {
+      "product": "Monitor",
+      "revenue": 249.99,
+      "units": 1
+    },
+    {
+      "product": "Bluetooth Speaker",
+      "revenue": 89.99,
+      "units": 1
+    },
+    {
+      "product": "External Hard Drive",
+      "revenue": 89.99,
+      "units": 1
+    },
+    {
+      "product": "Keyboard",
+      "revenue": 79.99,
+      "units": 1
+    },
+    {
+      "product": "Laptop Stand",
+      "revenue": 49.99,
+      "units": 1
+    },
+    {
+      "product": "Tablet Stand",
+      "revenue": 49.98,
+      "units": 2
+    },
+    {
+      "product": "Notebook",
+      "revenue": 49.9,
+      "units": 10
+    },
+    {
+      "product": "Wireless Headphones",
+      "revenue": 39.98,
+      "units": 2
+    },
+    {
+      "product": "USB-C Cable",
+      "revenue": 38.97,
+      "units": 3
+    },
+    {
+      "product": "Desk Lamp",
+      "revenue": 34.99,
+      "units": 1
+    },
+    {
+      "product": "Wireless Mouse",
+      "revenue": 29.99,
+      "units": 1
+    }
+  ],
+  "by_month": {
+    "2026-01": 803.76
+  },
+  "top_customers": [
+    {
+      "customer": "Henry Clark",
+      "revenue": 249.99
+    },
+    {
+      "customer": "Bob Johnson",
+      "revenue": 89.99
+    },
+    {
+      "customer": "Jacob Martinez",
+      "revenue": 89.99
+    },
+    {
+      "customer": "Grace Lee",
+      "revenue": 79.99
+    },
+    {
+      "customer": "Charlie Davis",
+      "revenue": 49.99
+    }
+  ],
+  "data_quality": {
+    "total_rows_read": 15,
+    "skipped_rows": {
+      "invalid_order_id": 0,
+      "missing_product": 0,
+      "invalid_price": 0,
+      "invalid_quantity": 4,
+      "negative_values": 0,
+      "other": 0
+    },
+    "deduplicated_rows": 0
+  }
+}

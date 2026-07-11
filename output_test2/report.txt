@@ -1,0 +1,39 @@
+Sales Report Summary
+==================================================
+
+Total Revenue: $868.73
+Total Orders: 13
+Total Units Sold: 27
+Average Order Value: $66.83
+
+Revenue by Product (Top 10):
+------------------------------
+ 1. Monitor                   $  249.99 (1 units)
+ 2. Bluetooth Speaker         $   89.99 (1 units)
+ 3. External Hard Drive       $   89.99 (1 units)
+ 4. Keyboard                  $   79.99 (1 units)
+ 5. Laptop Stand              $   49.99 (1 units)
+ 6. Tablet Stand              $   49.98 (2 units)
+ 7. Notebook                  $   49.90 (10 units)
+ 8. Wireless Headphones       $   39.98 (2 units)
+ 9. Charger                   $   39.98 (2 units)
+10. USB-C Cable               $   38.97 (3 units)
+
+Revenue by Month:
+--------------------
+2026-01: $868.73
+
+Top Customers (by Revenue):
+-------------------------
+ 1. Henry Clark          $  249.99
+ 2. Bob Johnson          $   89.99
+ 3. Jacob Martinez       $   89.99
+ 4. Grace Lee            $   79.99
+ 5. Charlie Davis        $   49.99
+
+Data Quality:
+---------------
+Total rows read: 17
+Deduplicated rows: 0
+Skipped rows by reason:
+  invalid_quantity: 4
